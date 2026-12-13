@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>King Dessert — Торты на заказ в Казани</title>
+  <meta name="description" content="Кондитерская King Dessert в Казани, ул. Восстания, 129. 18 тортов на заказ и 11 десертов. Бесплатная доставка от 7 000 ₽." />
+
+  <!-- Google Fonts: Cormorant Garamond (Display Serif) & Manrope (UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stonebg: '#F5F1EA',
+            alabaster: '#FBF9F5',
+            sand: '#ECE5DA',
+            espresso: '#1A1412',
+            espressoDeep: '#16110F',
+            chocolate: '#231B18',
+            ivory: '#F6F2EC',
+            taupe: '#6E6158',
+            berry: '#8C3B2E',
+            champagne: '#C89D6C',
+            sage: '#46634B'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #F5F1EA;
+      --surface: #FBF9F5;
+      --sand: #ECE5DA;
+      --ink: #1A1412;
+      --deep: #16110F;
+      --ivory: #F6F2EC;
+      --muted: #6E6158;
+      --accent: #8C3B2E;
+      --champagne: #C89D6C;
+      --border: rgba(26, 20, 18, 0.09);
+      --border-strong: rgba(26, 20, 18, 0.22);
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .display-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.025em;
+      line-height: 0.98;
+    }
+
+    /* Sticky glass header */
+    .header-glass {
+      background: rgba(245, 241, 234, 0.88);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .glass-dark {
+      background: rgba(22, 17, 15, 0.82);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .glass-light {
+      background: rgba(251, 249, 245, 0.9);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--ink);
+      color: #FBF9F5;
+      transition: background-color 220ms var(--ease-expo), transform 200ms var(--ease-expo), box-shadow 220ms var(--ease-expo);
+    }
+    .btn-primary:hover {
+      background-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(140, 59, 46, 0.2);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      transition: border-color 200ms var(--ease-expo), background-color 200ms var(--ease-expo);
+    }
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background-color: rgba(26, 20, 18, 0.04);
+    }
+
+    .btn-champagne {
+      background-color: var(--champagne);
+      color: var(--deep);
+      transition: background-color 220ms var(--ease-expo), transform 200ms var(--ease-expo);
+    }
+    .btn-champagne:hover {
+      background-color: var(--ivory);
+      transform: translateY(-1px);
+    }
+
+    /* Hero crossfade */
+    .hero-stage-img {
+      transition: opacity 380ms var(--ease-expo), transform 420ms var(--ease-expo);
+      will-change: opacity, transform;
+    }
+    .hero-stage-img.is-switching {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+
+    /* Card image zoom */
+    .card-img-wrap {
+      overflow: hidden;
+      background-color: #EFE9E0;
+    }
+    .card-img {
+      transition: transform 600ms var(--ease-expo);
+      will-change: transform;
+    }
+    .group:hover .card-img {
+      transform: scale(1.04);
+    }
+
+    /* Minimal KD fallback if an image fails offline */
+    .kd-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 40%, #FBF9F5 0%, #ECE5DA 100%);
+      color: #6E6158;
+      text-align: center;
+      padding: 16px;
+    }
+    .kd-fallback-dark {
+      background: radial-gradient(circle at 50% 40%, #231B18 0%, #16110F 100%);
+      color: #C89D6C;
+    }
+
+    /* Horizontal gallery drag-to-scroll */
+    #gallery-track {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
+    }
+    #gallery-track.is-dragging {
+      scroll-snap-type: none;
+      cursor: grabbing;
+      user-select: none;
+    }
+    .gallery-card {
+      scroll-snap-align: start;
+    }
+
+    /* Safe scroll reveal */
+    .reveal {
+      transition: opacity 600ms var(--ease-expo), transform 600ms var(--ease-expo);
+    }
+    .js-reveal .reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .js-reveal .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .safe-bottom {
+      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-stonebg text-espresso selection:bg-berry/15 selection:text-espresso">
+
+  <!-- ==================== 1. STICKY GLASS HEADER ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 header-glass">
+    <div class="max-w-[1360px] mx-auto h-16 sm:h-[72px] px-4 sm:px-8 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#hero" class="inline-flex items-center gap-3 group focus:outline-none shrink-0">
+        <span class="w-9 h-9 rounded-full border border-espresso/20 bg-alabaster flex items-center justify-center font-serif text-sm font-semibold tracking-wider text-espresso group-hover:border-berry group-hover:text-berry transition-colors">
+          KD
+        </span>
+        <span class="font-serif text-lg sm:text-xl font-medium tracking-[0.14em] uppercase text-espresso">
+          King Dessert
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-7 eyebrow text-taupe">
+        <a href="#featured" class="hover:text-espresso transition-colors">Акции и новинки</a>
+        <a href="#cakes" class="hover:text-espresso transition-colors">Торты</a>
+        <a href="#constructor" class="hover:text-espresso transition-colors">Конструктор</a>
+        <a href="#desserts" class="hover:text-espresso transition-colors">Десерты</a>
+        <a href="#gallery" class="hover:text-espresso transition-colors">Галерея</a>
+        <a href="#contacts" class="hover:text-espresso transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="tel:+79534010713" class="hidden md:inline-flex items-center text-xs font-medium text-espresso/85 hover:text-berry transition-colors tabular-nums px-2">
+          +7 (953) 401-07-13
+        </a>
+
+        <button
+          id="header-cart-btn"
+          type="button"
+          class="inline-flex items-center gap-2.5 h-11 px-4 rounded-full border border-espresso/15 bg-alabaster hover:border-espresso/40 text-espresso transition-colors"
+          aria-label="Открыть корзину"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l-1 13H7L6 7z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span id="header-cart-total" class="hidden sm:inline text-xs font-semibold tabular-nums">Корзина</span>
+          <span id="header-cart-count" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-espresso text-alabaster text-[11px] font-semibold tabular-nums">0</span>
+        </button>
+
+        <button
+          id="mobile-menu-open"
+          type="button"
+          class="lg:hidden w-11 h-11 rounded-full border border-espresso/15 bg-alabaster flex items-center justify-center text-espresso"
+          aria-label="Открыть меню"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu-modal" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobile-menu-backdrop" class="absolute inset-0 bg-espresso/45 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+    <aside
+      id="mobile-menu-panel"
+      class="absolute top-0 right-0 w-full max-w-xs h-full bg-alabaster text-espresso p-6 flex flex-col justify-between translate-x-full transition-transform duration-300"
+      style="transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);"
+    >
+      <div class="space-y-8">
+        <div class="flex items-center justify-between">
+          <span class="font-serif text-lg tracking-[0.14em] uppercase">King Dessert</span>
+          <button id="mobile-menu-close" type="button" class="w-11 h-11 rounded-full border border-espresso/15 flex items-center justify-center" aria-label="Закрыть меню">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <nav class="flex flex-col space-y-1">
+          <a href="#featured" class="mobile-nav-link py-3 border-b border-espresso/10 font-serif text-2xl text-espresso">Акции и новинки</a>
+          <a href="#cakes" class="mobile-nav-link py-3 border-b border-espresso/10 font-serif text-2xl text-espresso">Торты (18)</a>
+          <a href="#constructor" class="mobile-nav-link py-3 border-b border-espresso/10 font-serif text-2xl text-espresso">Конструктор</a>
+          <a href="#desserts" class="mobile-nav-link py-3 border-b border-espresso/10 font-serif text-2xl text-espresso">Десерты (11)</a>
+          <a href="#gallery" class="mobile-nav-link py-3 border-b border-espresso/10 font-serif text-2xl text-espresso">Галерея</a>
+          <a href="#contacts" class="mobile-nav-link py-3 border-b border-espresso/10 font-serif text-2xl text-espresso">Контакты</a>
+        </nav>
+      </div>
+
+      <div class="space-y-3 pt-6 border-t border-espresso/10">
+        <p class="text-xs text-taupe">г. Казань, ул. Восстания, 129</p>
+        <a href="tel:+79534010713" class="block text-base font-semibold text-espresso tabular-nums">+7 (953) 401-07-13</a>
+        <a href="https://wa.me/79534010713" target="_blank" rel="noopener noreferrer" class="btn-primary w-full h-11 rounded-full flex items-center justify-center text-xs tracking-[0.12em] uppercase font-semibold">
+          Написать в WhatsApp
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <!-- ==================== 2. REWORKED EDITORIAL SPLIT HERO ==================== -->
+    <section id="hero" class="relative min-h-[100svh] pt-24 pb-10 sm:pt-28 sm:pb-14 flex items-center overflow-x-clip">
+      <div class="max-w-[1360px] w-full mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Editorial Column (5 cols) -->
+          <div class="lg:col-span-5 space-y-6 sm:space-y-8">
+            <div class="space-y-4">
+              <span class="eyebrow text-berry block">Казань · ул. Восстания, 129</span>
+              <h1 class="display-title text-[clamp(2.8rem,5.4vw,4.75rem)] font-medium text-espresso">
+                Торты на заказ в Казани
+                <span class="block italic text-berry mt-1">100% натуральный состав</span>
+              </h1>
+            </div>
+
+            <p class="text-xs sm:text-sm text-taupe leading-relaxed border-y border-espresso/10 py-4">
+              18 тортов и 11 десертов · Бесплатная доставка от 7 000 ₽ · 5,0 на Яндекс Картах
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#cakes" class="btn-primary h-12 px-8 rounded-full inline-flex items-center justify-center text-xs tracking-[0.12em] uppercase font-semibold">
+                Выбрать торт
+              </a>
+              <a href="#constructor" class="btn-secondary h-12 px-7 rounded-full inline-flex items-center justify-center text-xs tracking-[0.12em] uppercase font-semibold">
+                Собрать в конструкторе
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Flagship Showcase (7 cols) -->
+          <div class="lg:col-span-7 space-y-4">
+            <div id="hero-swipe-zone" class="relative aspect-[4/3.6] sm:aspect-[16/11] w-full rounded-3xl overflow-hidden bg-sand border border-espresso/10 shadow-[0_24px_60px_-24px_rgba(26,20,18,0.22)] select-none touch-pan-y">
+              <img
+                id="hero-stage-img"
+                src="https://static.tildacdn.com/stor6266-6461-4339-a164-313861316666/309b2a2b0cf06a3f0759d4e4626d9d4d.jpg"
+                alt="Бенто-торт"
+                referrerpolicy="no-referrer"
+                draggable="false"
+                onerror="window.__kdFallback(this, false)"
+                class="hero-stage-img w-full h-full object-cover"
+              />
+
+              <!-- Top subtle angle bars for multi-photo flagship -->
+              <div id="hero-angle-bars" class="absolute top-3.5 inset-x-4 z-20 flex items-center gap-1.5"></div>
+
+              <!-- Prev / Next Cake Buttons -->
+              <button id="hero-prev" type="button" class="absolute left-3.5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full glass-light border border-espresso/15 hover:border-espresso text-espresso flex items-center justify-center transition-colors shadow-sm" aria-label="Предыдущий торт">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button id="hero-next" type="button" class="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full glass-light border border-espresso/15 hover:border-espresso text-espresso flex items-center justify-center transition-colors shadow-sm" aria-label="Следующий торт">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+
+              <!-- Floating Glass Info Card -->
+              <div class="absolute bottom-3.5 inset-x-3.5 sm:bottom-5 sm:inset-x-5 z-20 glass-light border border-espresso/10 rounded-2xl p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-4 shadow-lg">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span id="hero-counter" class="eyebrow text-[10px] text-taupe tabular-nums">01 / 05</span>
+                    <span id="hero-angle-switch-wrap"></span>
+                  </div>
+                  <h2 id="hero-card-title" class="font-serif text-xl sm:text-2xl font-medium text-espresso truncate mt-0.5">Бенто-торт</h2>
+                  <p id="hero-card-price" class="text-xs sm:text-sm font-semibold text-berry tabular-nums">1 700 ₽</p>
+                </div>
+                <button id="hero-open-btn" type="button" class="btn-primary h-10 sm:h-11 px-5 sm:px-6 rounded-full text-[11px] tracking-[0.12em] uppercase font-semibold shrink-0">
+                  Открыть
+                </button>
+              </div>
+            </div>
+
+            <!-- Flagship Horizontal Selector Strip -->
+            <div id="hero-selector-strip" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SECTION: АКЦИИ И НОВИНКИ ==================== -->
+    <section id="featured" class="py-20 sm:py-24 bg-alabaster border-t border-espresso/10">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <span class="eyebrow text-berry block mb-2">Выбор кондитерской</span>
+            <h2 class="display-title text-4xl sm:text-5xl font-medium text-espresso">
+              Акции и новинки
+            </h2>
+          </div>
+          <a href="#cakes" class="eyebrow text-taupe hover:text-espresso border-b border-espresso/20 pb-0.5 w-fit transition-colors">
+            Смотреть все 18 тортов ↓
+          </a>
+        </div>
+
+        <div id="featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SECTION: ТОРТЫ НА ЗАКАЗ (ALL 18 REAL CAKES) ==================== -->
+    <section id="cakes" class="py-20 sm:py-28 bg-stonebg border-t border-espresso/10">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal">
+          <div>
+            <span class="eyebrow text-berry block mb-2">Каталог</span>
+            <h2 class="display-title text-4xl sm:text-5xl font-medium text-espresso">
+              Торты на заказ
+            </h2>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full lg:w-80">
+            <input
+              id="cakes-search"
+              type="search"
+              placeholder="Поиск по названию или составу..."
+              class="w-full h-11 rounded-full bg-alabaster border border-espresso/15 focus:border-espresso pl-10 pr-4 text-xs text-espresso placeholder:text-taupe/70 focus:outline-none transition-colors"
+            />
+            <svg class="w-4 h-4 text-taupe absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="cakes-filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8 reveal"></div>
+
+        <!-- 18 Cakes Grid -->
+        <div id="cakes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. DARK EDITORIAL CONTRAST SECTION: КОНСТРУКТОР ТОРТА ==================== -->
+    <section id="constructor" class="py-20 sm:py-28 bg-espressoDeep text-ivory">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-ivory/15 mb-12 reveal">
+          <div class="space-y-2">
+            <span class="eyebrow text-champagne block">Индивидуальная сборка</span>
+            <h2 class="display-title text-4xl sm:text-5xl lg:text-6xl font-medium text-ivory">
+              Конструктор торта
+            </h2>
+          </div>
+          <p class="text-sm text-ivory/65 max-w-md leading-relaxed">
+            Выберите любой из 18 тортов, рассмотрите все фотографии, укажите вес, оформление и надпись.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <!-- Sticky Left Visual Stage -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+            <div class="relative aspect-[4/4] w-full rounded-3xl overflow-hidden bg-chocolate border border-ivory/15">
+              <img
+                id="ctor-photo"
+                src=""
+                alt=""
+                referrerpolicy="no-referrer"
+                onerror="window.__kdFallback(this, true)"
+                class="w-full h-full object-cover"
+              />
+              <!-- Live Inscription Preview Overlay -->
+              <div id="ctor-plaque-wrap" class="hidden absolute bottom-5 inset-x-5 flex justify-center pointer-events-none">
+                <div class="glass-dark border border-champagne/50 rounded-2xl px-5 py-2.5 max-w-full shadow-xl">
+                  <span id="ctor-plaque-text" class="font-serif italic text-xl text-ivory block truncate"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real Photos Thumbnail Strip -->
+            <div id="ctor-thumbs" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+
+            <div class="space-y-2 pt-1">
+              <h3 id="ctor-stage-title" class="font-serif text-3xl text-ivory"></h3>
+              <p id="ctor-stage-desc" class="text-xs text-ivory/65 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Right Controls -->
+          <div class="lg:col-span-7 space-y-8">
+            <!-- 01 / Выбор торта -->
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="eyebrow text-champagne">01 / Выбор торта (18)</span>
+                <div class="flex items-center gap-2">
+                  <button id="ctor-prev" type="button" class="w-9 h-9 rounded-full border border-ivory/25 hover:border-champagne hover:text-champagne flex items-center justify-center transition-colors text-xs" aria-label="Предыдущий торт">←</button>
+                  <button id="ctor-next" type="button" class="w-9 h-9 rounded-full border border-ivory/25 hover:border-champagne hover:text-champagne flex items-center justify-center transition-colors text-xs" aria-label="Следующий торт">→</button>
+                </div>
+              </div>
+              <div id="ctor-cakes-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-[264px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- 02 / Вес -->
+            <div id="ctor-weight-block" class="space-y-3 pt-6 border-t border-ivory/10">
+              <span class="eyebrow text-champagne block">02 / Вес</span>
+              <div id="ctor-weights" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+            </div>
+
+            <!-- Contextual Fillings (Бенто-торт & Торт Медовый) -->
+            <div id="ctor-filling-block" class="hidden space-y-3 pt-6 border-t border-ivory/10">
+              <span id="ctor-filling-label" class="eyebrow text-champagne block">Начинка</span>
+              <div id="ctor-fillings" class="grid grid-cols-1 gap-2"></div>
+            </div>
+
+            <!-- 03 / Оформление -->
+            <div class="space-y-3 pt-6 border-t border-ivory/10">
+              <span class="eyebrow text-champagne block">03 / Оформление</span>
+              <div id="ctor-decors" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+            </div>
+
+            <!-- 04 / Надпись на торте (+600 ₽) -->
+            <div class="space-y-3 pt-6 border-t border-ivory/10">
+              <span class="eyebrow text-champagne block">04 / Надпись на торте</span>
+              <div class="rounded-2xl bg-chocolate border border-ivory/15 p-4 space-y-3">
+                <label class="flex items-center justify-between gap-3 cursor-pointer select-none">
+                  <span class="text-sm font-medium text-ivory">Добавить надпись</span>
+                  <div class="flex items-center gap-3">
+                    <span class="text-xs font-semibold text-champagne tabular-nums">+600 ₽</span>
+                    <input id="ctor-insc-toggle" type="checkbox" class="w-5 h-5 accent-[#C89D6C] rounded cursor-pointer" />
+                  </div>
+                </label>
+                <div id="ctor-insc-wrap" class="hidden pt-2 border-t border-ivory/10">
+                  <input
+                    id="ctor-insc-input"
+                    type="text"
+                    maxlength="40"
+                    placeholder="Текст надписи (до 40 символов)"
+                    class="w-full h-11 rounded-xl bg-espressoDeep border border-ivory/20 focus:border-champagne px-3.5 text-sm text-ivory placeholder:text-ivory/35 focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Total & CTA -->
+            <div class="pt-7 border-t border-ivory/20 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+              <div>
+                <span class="eyebrow text-ivory/55 block">Итого</span>
+                <div id="ctor-total" class="font-serif text-5xl sm:text-6xl font-medium text-ivory tabular-nums leading-none mt-1.5">
+                  1 700 ₽
+                </div>
+                <p id="ctor-summary" class="text-xs text-ivory/65 mt-2"></p>
+              </div>
+              <button
+                id="ctor-add-btn"
+                type="button"
+                class="btn-champagne w-full sm:w-auto h-12 px-8 rounded-full text-xs tracking-[0.12em] uppercase font-semibold shrink-0"
+              >
+                Добавить торт в корзину
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SECTION: ДЕСЕРТЫ И ТАРТЫ (ALL 11 REAL ITEMS) ==================== -->
+    <section id="desserts" class="py-20 sm:py-28 bg-alabaster border-t border-espresso/10">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <span class="eyebrow text-berry block mb-2">Порционные десерты</span>
+            <h2 class="display-title text-4xl sm:text-5xl font-medium text-espresso">
+              Десерты и тарты
+            </h2>
+          </div>
+          <p class="text-sm text-taupe">11 позиций · 1 шт</p>
+        </div>
+
+        <div id="desserts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. SECTION: ГАЛЕРЕЯ РЕАЛЬНЫХ ФОТО ==================== -->
+    <section id="gallery" class="py-20 sm:py-28 bg-sand border-t border-espresso/10">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 reveal">
+          <div class="space-y-2">
+            <span class="eyebrow text-berry block">Фотографии кондитерской</span>
+            <h2 class="display-title text-4xl sm:text-5xl font-medium text-espresso">
+              Галерея реальных фото
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button id="gal-prev" type="button" class="w-11 h-11 rounded-full border border-espresso/20 bg-alabaster text-espresso hover:bg-espresso hover:text-alabaster flex items-center justify-center transition-colors" aria-label="Листать влево">←</button>
+            <button id="gal-next" type="button" class="w-11 h-11 rounded-full border border-espresso/20 bg-alabaster text-espresso hover:bg-espresso hover:text-alabaster flex items-center justify-center transition-colors" aria-label="Листать вправо">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="gallery-track" class="flex gap-5 sm:gap-7 overflow-x-auto no-scrollbar px-4 sm:px-8 pb-4"></div>
+    </section>
+
+    <!-- ==================== 8. SECTION: ДОСТАВКА, ОТЗЫВЫ И КОНТАКТЫ + DARK FOOTER ==================== -->
+    <section id="contacts" class="bg-stonebg border-t border-espresso/10">
+      <div class="py-20 sm:py-24 max-w-[1360px] mx-auto px-4 sm:px-8 space-y-8">
+        <!-- Delivery & Pickup -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+          <div class="rounded-3xl bg-alabaster border border-espresso/10 p-8 space-y-2">
+            <span class="eyebrow text-berry block">Самовывоз</span>
+            <h3 class="font-serif text-3xl font-medium text-espresso">Бесплатно</h3>
+            <p class="text-sm text-taupe">г. Казань, ул. Восстания, 129</p>
+          </div>
+
+          <div class="rounded-3xl bg-alabaster border border-espresso/10 p-8 space-y-2">
+            <span class="eyebrow text-berry block">Доставка по Казани</span>
+            <h3 class="font-serif text-3xl font-medium text-espresso">Бесплатно на заказ от 7 000 ₽</h3>
+            <p class="text-sm text-taupe">К выбранной дате и времени готовности</p>
+          </div>
+        </div>
+
+        <!-- Honest Yandex Maps Proof & Direct Contacts -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
+          <div class="lg:col-span-5 rounded-3xl bg-alabaster border border-espresso/10 p-8 sm:p-10 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <span class="eyebrow text-berry block">Яндекс Карты</span>
+              <div class="flex items-baseline gap-4">
+                <span class="font-serif text-7xl font-medium leading-none text-espresso tabular-nums">5,0</span>
+                <div>
+                  <p class="text-sm font-semibold text-espresso">168 оценок · 101 отзыв</p>
+                  <p class="text-xs text-taupe mt-0.5">на Яндекс Картах</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <a
+                href="https://yandex.ru/maps/?text=King+Dessert+Казань+Восстания+129"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary inline-flex items-center gap-2 h-11 px-6 rounded-full text-xs tracking-[0.1em] uppercase font-semibold"
+              >
+                <span>Открыть на Яндекс Картах</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-3xl bg-alabaster border border-espresso/10 p-8 sm:p-10 flex flex-col justify-between gap-6">
+            <div class="space-y-2.5">
+              <span class="eyebrow text-berry block">Контакты</span>
+              <h2 class="display-title text-3xl sm:text-4xl font-medium text-espresso">
+                г. Казань, ул. Восстания, 129
+              </h2>
+            </div>
+
+            <div class="pt-5 border-t border-espresso/10 flex flex-wrap items-center justify-between gap-4">
+              <a href="tel:+79534010713" class="font-serif text-3xl sm:text-4xl font-medium text-espresso hover:text-berry transition-colors tabular-nums">
+                +7 (953) 401-07-13
+              </a>
+              <a
+                href="https://wa.me/79534010713"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary h-11 px-7 rounded-full inline-flex items-center justify-center text-xs tracking-[0.12em] uppercase font-semibold"
+              >
+                Написать в WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dark Espresso Editorial Footer -->
+      <footer class="bg-espressoDeep text-ivory py-14 pb-24 md:pb-14">
+        <div class="max-w-[1360px] mx-auto px-4 sm:px-8 space-y-10">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-ivory/15">
+            <div class="space-y-3">
+              <span class="font-serif text-2xl tracking-[0.14em] uppercase text-ivory block">King Dessert</span>
+              <p class="text-xs text-ivory/60">г. Казань, ул. Восстания, 129</p>
+            </div>
+
+            <div class="flex flex-wrap gap-x-6 gap-y-2 eyebrow text-ivory/75 items-start">
+              <a href="#featured" class="hover:text-champagne transition-colors">Акции и новинки</a>
+              <a href="#cakes" class="hover:text-champagne transition-colors">Торты</a>
+              <a href="#constructor" class="hover:text-champagne transition-colors">Конструктор</a>
+              <a href="#desserts" class="hover:text-champagne transition-colors">Десерты</a>
+              <a href="#gallery" class="hover:text-champagne transition-colors">Галерея</a>
+            </div>
+
+            <div class="md:text-right space-y-2">
+              <a href="tel:+79534010713" class="block font-serif text-2xl text-ivory hover:text-champagne transition-colors tabular-nums">+7 (953) 401-07-13</a>
+              <a href="https://wa.me/79534010713" target="_blank" rel="noopener noreferrer" class="inline-block text-xs text-champagne hover:underline">WhatsApp ↗</a>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-ivory/45 uppercase tracking-wider">
+            <span>© 2026 King Dessert</span>
+            <span>Казань · ул. Восстания, 129</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ==================== FLOATING MOBILE CART BAR ==================== -->
+  <div id="mobile-cart-bar" class="fixed inset-x-4 z-30 safe-bottom md:hidden translate-y-24 opacity-0 pointer-events-none transition-all duration-300" style="transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);">
+    <button
+      id="mobile-cart-bar-btn"
+      type="button"
+      class="w-full h-13 py-3 px-5 rounded-full bg-espresso text-alabaster shadow-2xl flex items-center justify-between gap-4 border border-champagne/30"
+    >
+      <span class="flex items-center gap-2.5 text-xs font-medium tracking-[0.08em] uppercase">
+        <span>Корзина</span>
+        <span id="mobile-bar-count" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-berry text-alabaster text-[11px] font-semibold tabular-nums">0</span>
+      </span>
+      <span id="mobile-bar-total" class="text-sm font-semibold tabular-nums">0 ₽</span>
+    </button>
+  </div>
+
+  <!-- ==================== SLIDE-OVER PRODUCT DETAIL & CONFIGURATOR DRAWER ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden">
+    <div id="product-backdrop" class="absolute inset-0 bg-espresso/45 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+    <aside
+      id="product-panel"
+      class="absolute bottom-0 inset-x-0 md:inset-x-auto md:top-0 md:right-0 w-full md:max-w-lg max-h-[92svh] md:max-h-full md:h-full bg-stonebg text-espresso rounded-t-3xl md:rounded-none md:border-l border-espresso/12 flex flex-col translate-y-full md:translate-y-0 md:translate-x-full transition-transform duration-300"
+      style="transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);"
+    >
+      <div class="px-6 py-5 border-b border-espresso/10 bg-alabaster flex items-center justify-between shrink-0">
+        <h2 id="pd-title" class="font-serif text-2xl sm:text-3xl font-medium text-espresso leading-tight pr-3"></h2>
+        <button id="product-close" type="button" class="w-11 h-11 rounded-full border border-espresso/15 hover:border-espresso flex items-center justify-center text-espresso shrink-0 transition-colors" aria-label="Закрыть">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <!-- Main Photo + Thumbs -->
+        <div class="space-y-2.5">
+          <div class="aspect-[4/3] w-full rounded-2xl overflow-hidden bg-sand border border-espresso/10">
+            <img id="pd-photo" src="" alt="" referrerpolicy="no-referrer" onerror="window.__kdFallback(this, false)" class="w-full h-full object-cover" />
+          </div>
+          <div id="pd-thumbs" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+        </div>
+
+        <!-- Original Description (hidden cleanly if empty) -->
+        <p id="pd-desc" class="text-xs sm:text-sm text-taupe leading-relaxed hidden"></p>
+
+        <!-- Weight Selector -->
+        <div id="pd-weight-block" class="space-y-2.5">
+          <span class="eyebrow text-taupe block">Вес</span>
+          <div id="pd-weights" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Contextual Fillings -->
+        <div id="pd-filling-block" class="hidden space-y-2.5">
+          <span class="eyebrow text-taupe block">Начинка</span>
+          <div id="pd-fillings" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <!-- Berry Decor -->
+        <div class="space-y-2.5">
+          <span class="eyebrow text-taupe block">Оформление</span>
+          <div id="pd-decors" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Inscription (+600 ₽) -->
+        <div class="rounded-2xl bg-alabaster border border-espresso/10 p-4 space-y-3">
+          <label class="flex items-center justify-between gap-3 cursor-pointer select-none">
+            <span class="text-sm font-medium text-espresso">Добавить надпись</span>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-semibold text-berry tabular-nums">+600 ₽</span>
+              <input id="pd-insc-toggle" type="checkbox" class="w-5 h-5 accent-[#8C3B2E] rounded cursor-pointer" />
+            </div>
+          </label>
+          <div id="pd-insc-wrap" class="hidden pt-2 border-t border-espresso/10 space-y-2.5">
+            <input
+              id="pd-insc-input"
+              type="text"
+              maxlength="40"
+              placeholder="Текст надписи (до 40 символов)"
+              class="w-full h-11 rounded-xl bg-stonebg border border-espresso/15 focus:border-espresso px-3.5 text-sm text-espresso placeholder:text-taupe/60 focus:outline-none"
+            />
+            <div class="rounded-xl bg-sand border border-espresso/10 px-4 py-2.5 text-center">
+              <p id="pd-insc-preview" class="font-serif italic text-xl text-espresso break-words"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-espresso/10 bg-alabaster shrink-0">
+        <button id="pd-add-btn" type="button" class="btn-primary w-full h-12 px-6 rounded-full text-xs tracking-[0.12em] uppercase font-semibold tabular-nums">
+          Добавить в корзину — 0 ₽
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== FULL-SCREEN SWIPEABLE LIGHTBOX ==================== -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8">
+    <div id="lightbox-backdrop" class="absolute inset-0 bg-espressoDeep/92 backdrop-blur-md"></div>
+    <div id="lightbox-card" class="relative z-10 w-full max-w-4xl rounded-3xl bg-chocolate border border-ivory/15 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+      <div class="md:col-span-7 relative aspect-[4/4] bg-espressoDeep">
+        <img id="lb-img" src="" alt="" referrerpolicy="no-referrer" onerror="window.__kdFallback(this, true)" class="w-full h-full object-cover" />
+        <button id="lb-prev" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-dark border border-ivory/25 text-ivory hover:bg-champagne hover:text-espressoDeep flex items-center justify-center transition-colors" aria-label="Предыдущее фото">←</button>
+        <button id="lb-next" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-dark border border-ivory/25 text-ivory hover:bg-champagne hover:text-espressoDeep flex items-center justify-center transition-colors" aria-label="Следующее фото">→</button>
+        <span id="lb-counter" class="absolute bottom-3 left-3 px-3 py-1 rounded-full glass-dark text-[10px] tracking-[0.16em] text-ivory/85 tabular-nums">01 / 12</span>
+      </div>
+      <div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between text-ivory space-y-6">
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-4">
+            <span id="lb-price" class="eyebrow text-champagne tabular-nums"></span>
+            <button id="lb-close" type="button" class="w-9 h-9 rounded-full border border-ivory/20 text-ivory/80 hover:text-champagne hover:border-champagne flex items-center justify-center text-lg leading-none" aria-label="Закрыть">×</button>
+          </div>
+          <h3 id="lb-title" class="display-title text-3xl sm:text-4xl font-medium text-ivory"></h3>
+          <p id="lb-desc" class="text-xs sm:text-sm text-ivory/70 leading-relaxed hidden"></p>
+        </div>
+        <button
+          id="lb-open-product-btn"
+          type="button"
+          class="btn-champagne w-full h-12 rounded-full text-xs tracking-[0.12em] uppercase font-semibold"
+        >
+          Открыть этот торт
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PERSISTENT SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-espresso/45 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+    <aside
+      id="cart-panel"
+      class="absolute top-0 right-0 w-full sm:max-w-md h-full bg-stonebg text-espresso sm:border-l border-espresso/12 flex flex-col translate-x-full transition-transform duration-300"
+      style="transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);"
+    >
+      <div class="px-6 py-5 border-b border-espresso/10 bg-alabaster flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-medium text-espresso leading-none">Корзина</h2>
+          <p id="cart-sub" class="text-xs text-taupe mt-1">Корзина пуста</p>
+        </div>
+        <button id="cart-close" type="button" class="w-11 h-11 rounded-full border border-espresso/15 hover:border-espresso flex items-center justify-center text-espresso transition-colors" aria-label="Закрыть корзину">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="cart-body" class="flex-1 overflow-y-auto p-6 space-y-5"></div>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
+    <div id="toast-text" class="px-5 py-2.5 rounded-full bg-espresso text-alabaster text-xs tracking-[0.08em] uppercase font-medium whitespace-nowrap shadow-xl"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. FALLBACK HANDLER (ONLY IF IMAGE FAILS TO LOAD)
+      // =========================================================================
+      window.__kdFallback = function (img, isDark) {
+        if (img.dataset.failed) return;
+        img.dataset.failed = '1';
+        const wrap = img.parentElement;
+        if (!wrap) return;
+        img.style.display = 'none';
+        const fb = document.createElement('div');
+        fb.className = 'kd-fallback' + (isDark ? ' kd-fallback-dark' : '');
+        fb.innerHTML = '<span class="font-serif text-3xl tracking-[0.14em] uppercase opacity-75">KD</span><span class="text-[10px] tracking-[0.14em] uppercase opacity-55 mt-1">King Dessert</span>';
+        wrap.appendChild(fb);
+      };
+
+      // =========================================================================
+      // 2. EXACT REAL CATALOG DATA FROM kingdessert_data.json (29 PRODUCTS)
+      // =========================================================================
+      const FREE_DELIVERY_THRESHOLD = 7000;
+      const INSCRIPTION_PRICE = 600;
+      const STORAGE_KEY = 'king_dessert_real_cart_v1';
+
+      const CAKES = [
+        {
+          id: 'bento',
+          title: 'Бенто-торт',
+          descr: 'Стильный мини-торт для двоих или небольшой компании. Упакован в бокс с лентой, свечкой и ложечкой. Вкусы на выбор: Морковный, Шоколад–вишня и Чизкейк «Орео»',
+          badge: 'Хит',
+          categories: ['featured', 'classic'],
+          fixedPrice: 1700,
+          fillings: ['Морковный', 'Шоколад–вишня', 'Чизкейк «Орео»'],
+          imgs: [
+            'https://static.tildacdn.com/stor6266-6461-4339-a164-313861316666/309b2a2b0cf06a3f0759d4e4626d9d4d.jpg',
+            'https://static.tildacdn.com/stor3832-6366-4261-b065-633561643139/6f04a31985dc41b7f5a637e3615cd3ae.png',
+            'https://static.tildacdn.com/stor6437-3364-4264-b761-336632613261/cee82204e457508e04635fb9c631671c.png',
+            'https://static.tildacdn.com/stor3538-6664-4762-b863-353536643962/10be014182ac798a69395cffa9a0db89.jpg',
+            'https://static.tildacdn.com/stor3362-3062-4663-a530-633336306565/cf2b315291c6566ca8fb2ae3b5ee16bf.png',
+            'https://static.tildacdn.com/stor3362-3038-4666-a533-373339646230/a115ece20320a861a4d328fb24fb7586.png',
+            'https://static.tildacdn.com/stor3033-6532-4535-b566-383139653636/eb5808d22047e78615434fba1d9c5742.jpg',
+            'https://static.tildacdn.com/stor3438-3463-4330-a164-616134376439/20cec8aa58398f32f9d9576bd3e7f879.jpg'
+          ]
+        },
+        {
+          id: 'cheesecake-classic',
+          title: 'Чизкейк Классический',
+          descr: 'Классический чизкейк с лимонным вкусом',
+          categories: ['cheesecake', 'classic'],
+          editions: [
+            { weight: '1 кг', price: 1800 },
+            { weight: '1.5 кг', price: 2700 },
+            { weight: '2 кг', price: 3600 },
+            { weight: '2.5 кг', price: 4500 },
+            { weight: '3 кг', price: 5400 }
+          ],
+          defaultEditionIdx: 1,
+          imgs: [
+            'https://static.tildacdn.com/stor6137-6430-4238-b037-633131323234/ea1c3659da2b26050696403daaa4aeda.png',
+            'https://static.tildacdn.com/stor3632-3237-4739-a266-613265636630/6252f9ff1590bf18237710c1347db537.png',
+            'https://static.tildacdn.com/stor3735-6566-4262-a162-336262386261/97910a1597679b1c1a0e493c4b0bbb28.png',
+            'https://static.tildacdn.com/stor6131-3531-4231-b339-306130363336/17274020.jpg'
+          ]
+        },
+        {
+          id: 'napoleon',
+          title: 'Торт «Наполеон»',
+          descr: 'Симфония хруста и нежности. Золотистых слоев домашнего слоеного теста, которые невесомо крошатся при каждом прикосновении десертной вилочки. Между ними — щедрые слои бархатистого сливочного крема на основе цельного сгущенного молока и отборного сливочного масла.',
+          categories: ['classic'],
+          editions: [
+            { weight: '1.8 кг', price: 3330 },
+            { weight: '2 кг', price: 3700 },
+            { weight: '2.5 кг', price: 4625 },
+            { weight: '3 кг', price: 5550 }
+          ],
+          defaultEditionIdx: 0,
+          imgs: [
+            'https://static.tildacdn.com/stor6237-6437-4438-b938-316638326235/c14536dc2bc55f600bf7595aa219e92d.png',
+            'https://static.tildacdn.com/stor6163-3861-4234-b666-393338363530/055f65e87da811e9e93ebde7166ac594.png',
+            'https://static.tildacdn.com/stor3436-6430-4264-b138-653837653537/6310a93573fe23813c7035f7e1e67e73.png'
+          ]
+        },
+        {
+          id: 'pistachio-raspberry',
+          title: 'Торт Фисташка Малина',
+          descr: 'Состав: Фисташковые коржи, сырно-фисташковый крем, малиновое конфи, малиновый взбитый ганаш, фисташковый ганаш, хрустящий слой и малиновый сироп',
+          badge: 'Новинка',
+          categories: ['featured', 'berry'],
+          editions: [
+            { weight: '1 кг', price: 2700 },
+            { weight: '1.5 кг', price: 4050 },
+            { weight: '2 кг', price: 5400 },
+            { weight: '2.5 кг', price: 6750 },
+            { weight: '3 кг', price: 8100 }
+          ],
+          defaultEditionIdx: 1,
+          imgs: [
+            'https://static.tildacdn.com/stor3261-6536-4936-b461-396130613763/cf22534d876ef8e9e0af3d5e7f005575.png',
+            'https://static.tildacdn.com/stor6265-3266-4631-a535-373732393538/cc0612ab2b59c3c07808f25dfdb8e5d6.png'
+          ]
+        },
+        {
+          id: 'ferrero',
+          title: 'Торт Ферреро Роше',
+          descr: 'Состав: Шоколадный бисквит, соленая шоколадная карамель, крем-ганаш на молочном шоколаде и хрустящий слой',
+          badge: '−15%',
+          categories: ['featured', 'chocolate'],
+          editions: [
+            { weight: '1 кг', price: 2700 },
+            { weight: '1.5 кг', price: 4050 },
+            { weight: '2 кг', price: 5400 },
+            { weight: '2.5 кг', price: 6750 },
+            { weight: '3 кг', price: 8100 }
+          ],
+          defaultEditionIdx: 1,
+          imgs: [
+            'https://static.tildacdn.com/stor3636-3464-4434-a634-656135396432/5f2d5b889571a7388a8820f5b302bbc0.jpg'
+          ]
+        },
+        {
+          id: 'snickers-cake',
+          title: 'Торт Сникерс',
+          descr: 'Шоколадные кексовые бисквиты, ганаш на молочном шоколаде, мягкая солёная карамель и крем-чиз с арахисовой пастой.',
+          categories: ['chocolate'],
+          editions: [
+            { weight: '1.5 кг', price: 2625 },
+            { weight: '2 кг', price: 3500 },
+            { weight: '2.5 кг', price: 4375 },
+            { weight: '3 кг', price: 5250 }
+          ],
+          defaultEditionIdx: 1,
+          imgs: [
+            'https://static.tildacdn.com/stor3933-3032-4166-b666-376534353463/29d75af4f559f405688c6d51907f00e7.png',
+            'https://static.tildacdn.com/stor3131-3832-4330-b638-353966363537/a8cffb8e5a12751e3b14edcf0335b2d5.png',
+            'https://static.tildacdn.com/stor3737-6334-4732-b231-623139653561/9d823f7129ed34107f535e9f6e7d3c78.png'
+          ]
+        },
+        {
+          id: 'dubai-mousse',
+          title: 'Торт Дубайский мусс',
+          descr: 'Состав: Брауни, хрустящий слой катаифи с фисташковой пастой, шоколадный мусс, фисташковый мусс и глазурь из молочного шоколада',
+          badge: 'Новинка',
+          categories: ['featured', 'chocolate'],
+          editions: [
+            { weight: '1 кг', price: 3000 },
+            { weight: '1.5 кг', price: 4500 },
+            { weight: '2 кг', price: 6000 },
+            { weight: '2.5 кг', price: 7500 },
+            { weight: '3 кг', price: 9000 }
+          ],
+          defaultEditionIdx: 1,
+          imgs: [
+            'https://static.tildacdn.com/stor3636-6138-4232-b835-373939366538/440e8d54620d9a9922364dc6dc2bdba6.jpg'
+          ]
+        },
+        {
+          id: 'berry-mousse',
+          title: 'Ягодный мусс',
+          descr: 'Легкий трёхслойный муссовый тортик с ягодами чёрной смородины.',
+          categories: ['berry'],
+          editions: [
+            { weight: '1 кг', price: 1700 },
+            { weight: '1.5 кг', price: 2550 },
+            { weight: '2 кг', price: 3400 }
+          ],
+          defaultEditionIdx: 1,
+          imgs: [
+            'https://static.tildacdn.com/stor6430-3566-4263-b134-626162653661/745f5bb51968cbd14f67304378061f12.png',
+            'https://static.tildacdn.com/stor6136-3736-4333-a631-393261613037/f9384992f06a9b7572a21072effce572.png',
+            'https://static.tildacdn.com/stor3162-6564-4064-a431-386639356639/88aa2df5b17e628deabb3c280f672483.png'
+          ]
+        },
+        {
+          id: 'carrot',
+          title: 'Торт Морковный',
+          descr: 'Сочный бисквит с грецкими орехами, морковью, изюмом и пряностями, в слоях сливочно-сырный крем. В украшении персики.',
+          categories: ['classic'],
+          editions: [
+            { weight: '1 кг', price: 1550 },
+            { weight: '1.5 кг', price: 2325 },
+            { weight: '2 кг', price: 3100 },
+            { weight: '2.5 кг', price: 3875 },
+            { weight: '3 кг', price: 4650 }
+          ],
+          defaultEditionIdx: 0,
+          imgs: [
+            'https://static.tildacdn.com/stor3534-3236-4632-a339-356435303036/850d607baebbe8be926f707123fbc224.png',
+            'https://static.tildacdn.com/stor6239-3865-4538-a533-653164393335/2d35d772c8045ca808c642b405291767.png',
+            'https://static.tildacdn.com/stor3733-6634-4563-b732-323932383639/f281ce7d70c842e7e1f6d6fc2636251b.png'
+          ]
+        },
+        {
+          id: 'cheesecake-snickers',
+          title: 'Чизкейк Сникерс',
+          descr: 'Шоколадный брауни, соленая карамель с дроблеными орешками, чизкейк с арахисовой пастой под шоколадом.',
+          categories: ['cheesecake', 'chocolate'],
+          editions: [
+            { weight: '1 кг', price: 1750 },
+            { weight: '2 кг', price: 3500 }
+          ],
+          defaultEditionIdx: 0,
+          imgs: [
+            'https://static.tildacdn.com/stor3832-3264-4034-a261-303065623261/cb6f9fdf330939bb602f90fd3dba5675.png',
+            'https://static.tildacdn.com/stor3362-3162-4038-b835-616461636666/706d94d85ac5f20ea73113885b778c21.png',
+            'https://static.tildacdn.com/stor6137-6363-4931-a266-383337303664/eb5dae38b70b56717d63fc64d453a72d.png',
+            'https://static.tildacdn.com/stor3437-3332-4539-b963-306366656136/9a784e727b46015eda8057a2998a54b0.png',
+            'https://static.tildacdn.com/stor3930-6462-4930-b239-363130643338/728dd98f4ab713c2bb8f900ed520cb6d.png',
+            'https://static.tildacdn.com/stor3234-3831-4564-b133-363266333137/f57ff82bbff03c1906bde054df5f1a00.png'
+          ]
+        },
+        {
+          id: 'cheesecake-oreo',
+          title: 'Чизкейк Орео',
+          descr: 'Классический чизкейк с кусочками шоколадного печенья',
+          categories: ['cheesecake'],
+          editions: [
+            { weight: '1 кг', price: 2000 },
+            { weight: '1.5 кг', price: 3000 },
+            { weight: '2 кг', price: 4000 }
+          ],
+          defaultEditionIdx: 0,
+          imgs: [
+            'https://static.tildacdn.com/stor6563-3238-4537-a430-323064356533/96db67eea27a3df82875f8916a63e3ec.png',
+            'https://static.tildacdn.com/stor3262-3261-4264-a463-656338386130/0ff49b7887fc90ba8bcf4e880ea6ebdd.png',
+            'https://static.tildacdn.com/stor3434-3330-4339-b464-646437323966/2b027da900cf90d834eee981fa1ab12a.png',
+            'https://static.tildacdn.com/stor3332-6131-4635-b234-356664336466/35192583.jpg'
+          ]
+        },
+        {
+          id: 'choco-cherry',
+          title: 'Торт Шоколад & Вишня',
+          descr: 'В составе - шоколадные кексовые бисквиты, вишня, сливочный крем на сгущенном молоке и взбитый шоколадный ганаш.',
+          categories: ['chocolate', 'berry'],
+          editions: [
+            { weight: '1 кг', price: 1800 },
+            { weight: '1.5 кг', price: 2700 },
+            { weight: '2 кг', price: 3600 },
+            { weight: '2.5 кг', price: 4500 },
+            { weight: '3 кг', price: 5400 }
+          ],
+          defaultEditionIdx: 0,
+          imgs: [
+            'https://static.tildacdn.com/stor3631-3066-4366-b965-636230363061/1021bfe4cbd6472009883316d6814372.png',
+            'https://static.tildacdn.com/stor3265-3231-4636-a163-386431323434/f3350247844459444042329aa997cb1f.png',
+            'https://static.tildacdn.com/stor3037-6539-4232-b036-396665646638/96dad67529f3e9826a62330db5792f46.png',
+            'https://static.tildacdn.com/stor6235-6437-4266-b863-613862356262/788ac43642af1156ed999fb96f1ec7c6.png',
+            'https://static.tildacdn.com/stor3362-3831-4164-a637-356434323636/84549f908c7550a1ee651c100f4fdc9c.png'
+          ]
+        },
+        {
+          id: 'medovik',
+          title: 'Торт Медовый',
+          descr: 'Начинки: сметанно-сливочный крем, сметанный крем с черносливом и грецкими орешками, крем «Пломбир» с карамелью',
+          categories: ['classic'],
+          fillings: [
+            'Сметанно-сливочный крем',
+            'Сметанный крем с черносливом и грецкими орешками',
+            'Крем «Пломбир» с карамелью'
+          ],
+          editions: [
+            { weight: '1 кг', price: 1500 },
+            { weight: '1.5 кг', price: 2250 },
+            { weight: '2 кг', price: 3000 },
+            { weight: '2.5 кг', price: 3750 },
+            { weight: '3 кг', price: 4500 }
+          ],
+          defaultEditionIdx: 0,
+          imgs: [
+            'https://static.tildacdn.com/stor3231-3532-4334-a131-626464653233/1c3190b507bb70ac5f1749a030126f97.png',
+            'https://static.tildacdn.com/stor6638-3432-4032-b435-393636633163/eac079f41d18bb9628d4667ed5fa5e35.png',
+            'https://static.tildacdn.com/stor3934-3462-4565-a130-393261636137/7f740668ccb87d2e0d9af05cd5d4c953.png',
+            'https://static.tildacdn.com/stor6633-6537-4634-a339-353338323961/49671996.jpg'
+          ]
+        },
+        {
+          id: 'meringue-roll',
+          title: 'Меренговый рулет с вишневой начинкой',
+          descr: 'Меренговый с хрустящими грецкими орешками, нежным сливочным кремом и вишневой прослойкой.',
+          categories: ['berry'],
+          editions: [
+            { weight: '1 кг', price: 2000 },
+            { weight: '1.5 кг', price: 3000 },
+            { weight: '2 кг', price: 4000 }
+          ],
+          defaultEditionIdx: 0,
+          imgs: [
+            'https://static.tildacdn.com/stor3630-3635-4430-b130-303834363566/d5f10cfda94fb8fdaecf7538222b3839.png',
+            'https://static.tildacdn.com/stor6435-6563-4330-a465-623164323565/334c42f23f8e5400bcd5753569e98e8f.png',
+            'https://static.tildacdn.com/stor6534-3963-4133-b361-313437326263/5bd2e4ee83e3cd4439a051aad399d29a.png',
+            'https://static.tildacdn.com/stor6639-6563-4064-b465-373662346433/89453377.jpg'
+          ]
+        },
+        {
+          id: 'pavlova',
+          title: 'Торт Анна Павлова',
+          descr: 'Хрустящая меренга с начинкой из лимонного курда и сливочно-сырного крема, украшение из фруктов и ягод.',
+          categories: ['berry', 'classic'],
+          editions: [
+            { weight: '1 кг', price: 2000 },
+            { weight: '1.5 кг', price: 3000 },
+            { weight: '2 кг', price: 4000 }
+          ],
+          defaultEditionIdx: 0,
+          imgs: [
+            'https://static.tildacdn.com/stor3665-6465-4232-b437-343164663038/33597827.jpg'
+          ]
+        },
+        {
+          id: 'kiev',
+          title: 'Торт Киевский',
+          descr: 'Фундучный бисквит дакуаз, заварной крем на сливочном масле с добавлением коньяка и молочного шоколада, в прослойках карамелизированный фундук.',
+          categories: ['chocolate', 'classic'],
+          editions: [
+            { weight: '1 кг', price: 2100 },
+            { weight: '1.5 кг', price: 3150 },
+            { weight: '2 кг', price: 4200 },
+            { weight: '2.5 кг', price: 5250 },
+            { weight: '3 кг', price: 6300 }
+          ],
+          defaultEditionIdx: 0,
+          imgs: [
+            'https://static.tildacdn.com/stor3332-3438-4464-a565-313566383532/9bc4d404920f87e11df7c165b565b654.png',
+            'https://static.tildacdn.com/stor6230-3461-4039-b332-386362646663/7c5e84c25f2f70a2a2b2d80254e9aefd.png',
+            'https://static.tildacdn.com/stor6532-6632-4037-b433-626639303261/1bbe416a0b83fa91560abe5b510a47ac.png'
+          ]
+        },
+        {
+          id: 'millefeuille',
+          title: 'Торт Мильфей',
+          descr: 'Песочные коржи, сливочно-сырный крем, клубничный джем и ягоды в декоре',
+          categories: ['berry', 'classic'],
+          editions: [
+            { weight: '1 кг', price: 2100 },
+            { weight: '1.5 кг', price: 3150 },
+            { weight: '2 кг', price: 4200 },
+            { weight: '2.5 кг', price: 5250 },
+            { weight: '3 кг', price: 6300 }
+          ],
+          defaultEditionIdx: 0,
+          imgs: [
+            'https://static.tildacdn.com/stor3262-6563-4233-a634-376531313938/62772693.jpg'
+          ]
+        },
+        {
+          id: 'hector',
+          title: 'Торт Гектор',
+          descr: '',
+          categories: ['classic'],
+          editions: [
+            { weight: '1 кг', price: 1930 },
+            { weight: '1.5 кг', price: 2895 },
+            { weight: '2 кг', price: 3860 }
+          ],
+          defaultEditionIdx: 0,
+          imgs: [
+            'https://static.tildacdn.com/stor3362-6130-4435-b633-313730303432/8fd1f7c208679c8f38581668aa8c083d.png',
+            'https://static.tildacdn.com/stor3764-6636-4464-a463-376665666433/2723e468a14a93ae024a33f5704f6b67.png',
+            'https://static.tildacdn.com/stor3961-6461-4134-b830-323331323165/67ba02b94702140b32f90caa91325ffa.png',
+            'https://static.tildacdn.com/stor6265-6638-4165-a334-393962333736/b762427e9add0f031f7851a538db20be.png'
+          ]
+        }
+      ];
+
+      const DESSERTS = [
+        {
+          id: 'p-dubai-tart',
+          title: 'Тарт Дубайский',
+          price: 520,
+          unit: '1 шт',
+          badge: 'Хит',
+          spotlight: true,
+          imgs: [
+            'https://static.tildacdn.com/stor6437-3663-4165-a339-303532636662/28547843.jpg'
+          ]
+        },
+        {
+          id: 'p-banoffee',
+          title: 'Тарт Баноффи',
+          price: 240,
+          oldPrice: 300,
+          unit: '1 шт',
+          imgs: [
+            'https://static.tildacdn.com/stor3136-6638-4337-b233-396630313136/c2297c69b28e23975c5927688916dc17.png',
+            'https://static.tildacdn.com/stor3438-3834-4663-b665-316533313164/cf715f1825bd02f592fccfc299028f87.png',
+            'https://static.tildacdn.com/stor6639-3135-4137-a366-656130623861/792a63bcf354f29cfb7b7f185c91ea0e.png'
+          ]
+        },
+        {
+          id: 'p-choco-hazelnut',
+          title: 'Тарт "Шоколад & Фундук"',
+          price: 255,
+          oldPrice: 270,
+          unit: '1 шт',
+          imgs: [
+            'https://static.tildacdn.com/stor3230-3730-4739-b966-306262303664/be6b2b2a8871af0affdde774289b0c11.png',
+            'https://static.tildacdn.com/stor6337-6639-4836-a162-663939346235/0ca7890f935d18114d053e8c13664c93.png',
+            'https://static.tildacdn.com/stor3133-6135-4661-a366-346633373939/71299464.jpg',
+            'https://static.tildacdn.com/stor3333-3234-4633-a363-616336313534/111f0e191ea32eceb4d9b60c6dc7482f.png'
+          ]
+        },
+        {
+          id: 'p-raspberry-tart',
+          title: 'Тарты малина (Доступен только в летний сезон)',
+          price: 290,
+          unit: '1 шт',
+          seasonal: true,
+          imgs: [
+            'https://static.tildacdn.com/stor3735-6661-4638-b139-626638363937/a03fa691b7acdb2891925ce8d8dc5ef2.png',
+            'https://static.tildacdn.com/stor3261-6333-4032-a231-346237353537/61734589.jpg'
+          ]
+        },
+        {
+          id: 'p-tiramisu',
+          title: 'Тирамису',
+          price: 290,
+          unit: '1 шт',
+          imgs: [
+            'https://static.tildacdn.com/stor6634-6431-4762-b230-613462353065/66049568.jpg'
+          ]
+        },
+        {
+          id: 'p-cupcakes',
+          title: 'Капкейки',
+          price: 220,
+          unit: '1 шт',
+          variants: ['Морковные', 'Шоколадные'],
+          imgs: [
+            'https://static.tildacdn.com/stor3065-6163-4135-b334-653162326266/81876707.jpg'
+          ]
+        },
+        {
+          id: 'p-muraveynik',
+          title: 'Муравейник',
+          price: 125,
+          unit: '1 шт',
+          imgs: [
+            'https://static.tildacdn.com/stor3838-3031-4334-a437-303366633838/97359840.jpg'
+          ]
+        },
+        {
+          id: 'p-profiteroles',
+          title: 'Профитроли',
+          price: 105,
+          unit: '1 шт',
+          imgs: [
+            'https://static.tildacdn.com/stor6661-6165-4336-b738-313637663834/212b48441b234483651e9532e7856232.png',
+            'https://static.tildacdn.com/stor6666-6236-4263-b965-396362656536/d97cf6b1347dfa30b4dbe06784f13ca3.png'
+          ]
+        },
+        {
+          id: 'p-macarons',
+          title: 'Макаронс Клубничный ганаш, Фисташка&Малина, Шоколад&Вишня',
+          price: 100,
+          oldPrice: 150,
+          unit: '1 шт',
+          variants: ['Клубничный ганаш', 'Фисташка & Малина', 'Шоколад & Вишня'],
+          imgs: [
+            'https://static.tildacdn.com/stor3231-3338-4739-b963-343662333561/33126399.jpg'
+          ]
+        },
+        {
+          id: 'p-zefir',
+          title: 'Зефир «Черная смородина»',
+          price: 99,
+          unit: '1 шт',
+          imgs: [
+            'https://static.tildacdn.com/stor3732-3738-4738-b363-636536383930/e6264d7cea1df4777d4cbf08f919d2ef.png',
+            'https://static.tildacdn.com/stor3037-6364-4137-b634-346438666232/dc55a3c111cf975c6bf2818de496553.png',
+            'https://static.tildacdn.com/stor6136-3463-4364-b739-326531323937/0ebb2b6408ecc9a26ba59b7c94cfa151.png'
+          ]
+        },
+        {
+          id: 'p-vegan-truffle',
+          title: 'Веган Трюфель',
+          price: 75,
+          unit: '1 шт',
+          imgs: [
+            'https://static.tildacdn.com/stor6439-6165-4066-b265-303263656465/698dfb2c5acc6c46a6cb6e8ee6ef8b5b.png',
+            'https://static.tildacdn.com/stor3862-6533-4532-b266-393736326433/a6787c878636c99ee890ae3579e18821.png',
+            'https://static.tildacdn.com/stor6162-3238-4431-a230-333066333334/f29288b87ee7df37ac9ef9cfaa367022.png'
+          ]
+        }
+      ];
+
+      const HERO_IDS = ['bento', 'dubai-mousse', 'pistachio-raspberry', 'choco-cherry', 'medovik'];
+      const FEATURED_IDS = ['bento', 'dubai-mousse', 'pistachio-raspberry', 'ferrero'];
+
+      const CAKE_CATEGORIES = [
+        { id: 'all', label: 'Все (18)' },
+        { id: 'featured', label: 'Новинки и акции' },
+        { id: 'chocolate', label: 'Шоколадные' },
+        { id: 'berry', label: 'Ягодные и муссовые' },
+        { id: 'cheesecake', label: 'Чизкейки' },
+        { id: 'classic', label: 'Классика' }
+      ];
+
+      const DECORS = ['Стандартное', 'Клубника', 'Вишня', 'Малина'];
+
+      const GALLERY_ENTRIES = [
+        { type: 'cake', id: 'bento', imgIdx: 3 },
+        { type: 'cake', id: 'cheesecake-snickers', imgIdx: 1 },
+        { type: 'cake', id: 'choco-cherry', imgIdx: 1 },
+        { type: 'cake', id: 'medovik', imgIdx: 1 },
+        { type: 'cake', id: 'napoleon', imgIdx: 1 },
+        { type: 'cake', id: 'pistachio-raspberry', imgIdx: 1 },
+        { type: 'cake', id: 'meringue-roll', imgIdx: 1 },
+        { type: 'cake', id: 'kiev', imgIdx: 1 },
+        { type: 'cake', id: 'cheesecake-oreo', imgIdx: 1 },
+        { type: 'cake', id: 'carrot', imgIdx: 1 },
+        { type: 'cake', id: 'hector', imgIdx: 1 },
+        { type: 'dessert', id: 'p-choco-hazelnut', imgIdx: 1 }
+      ];
+
+      const TIME_SLOTS = ['10:00–12:00', '12:00–15:00', '15:00–18:00', '18:00–20:00'];
+
+      // =========================================================================
+      // 3. HELPERS & STATE
+      // =========================================================================
+      function addDaysISO(days) {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function formatRuDate(iso) {
+        if (!iso) return 'По согласованию';
+        return new Date(iso + 'T00:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+      }
+
+      const tomorrowISO = addDaysISO(1);
+      const dayAfterISO = addDaysISO(2);
+      const inThreeDaysISO = addDaysISO(3);
+
+      const formatRub = (n) => `${Math.round(n).toLocaleString('ru-RU')} ₽`;
+      const getCake = (id) => CAKES.find((c) => c.id === id) || CAKES[0];
+      const getDessert = (id) => DESSERTS.find((d) => d.id === id) || DESSERTS[0];
+
+      function getCakeMinPrice(cake) {
+        if (cake.fixedPrice) return cake.fixedPrice;
+        return cake.editions[0].price;
+      }
+
+      function getCakeWeightRange(cake) {
+        if (cake.fixedPrice) return '1 шт';
+        const first = cake.editions[0].weight;
+        const last = cake.editions[cake.editions.length - 1].weight;
+        return first === last ? first : `${first} — ${last}`;
+      }
+
+      const state = {
+        heroIdx: 0,
+        heroPhotoIdx: 0,
+        featuredBentoFilling: 'Морковный',
+        cakeFilter: 'all',
+        cakeSearch: '',
+        cardPhotoIdx: {},
+        dessertVariant: {
+          'p-cupcakes': 'Морковные',
+          'p-macarons': 'Клубничный ганаш'
+        },
+        ctor: {
+          cakeIdx: 0,
+          photoIdx: 0,
+          editionIdx: 0,
+          filling: 'Морковный',
+          decor: 'Стандартное',
+          hasInscription: false,
+          inscription: ''
+        },
+        pd: {
+          cakeId: 'bento',
+          photoIdx: 0,
+          editionIdx: 0,
+          filling: 'Морковный',
+          decor: 'Стандартное',
+          hasInscription: false,
+          inscription: ''
+        },
+        lightboxIdx: 0,
+        cart: [],
+        checkout: {
+          delivery: 'pickup',
+          address: '',
+          date: tomorrowISO,
+          timeSlot: TIME_SLOTS[1],
+          promoNote: '',
+          name: '',
+          phone: '',
+          comment: '',
+          submitted: false,
+          lastOrderText: ''
+        }
+      };
+
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) state.cart = parsed;
+          }
+        } catch (e) {}
+      }
+      function saveCart() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart)); } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        document.getElementById('toast-text').textContent = msg;
+        el.classList.remove('opacity-0', '-translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', '-translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      function copyToClipboard(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+
+      // =========================================================================
+      // 4. HERO SHOWCASE
+      // =========================================================================
+      const heroImg = document.getElementById('hero-stage-img');
+
+      function renderHeroStrip() {
+        document.getElementById('hero-selector-strip').innerHTML = HERO_IDS.map((id, idx) => {
+          const cake = getCake(id);
+          const active = idx === state.heroIdx;
+          return `
+            <button type="button" data-hero-idx="${idx}"
+              class="shrink-0 inline-flex items-center gap-2.5 h-12 pl-1.5 pr-4 rounded-full border transition-all ${
+                active
+                  ? 'border-espresso bg-alabaster text-espresso font-semibold shadow-sm'
+                  : 'border-espresso/12 bg-alabaster/55 hover:border-espresso/35 text-taupe hover:text-espresso'
+              }">
+              <img src="${cake.imgs[0]}" alt="${cake.title}" referrerpolicy="no-referrer" onerror="window.__kdFallback(this, false)" class="w-9 h-9 rounded-full object-cover shrink-0 bg-sand" />
+              <span class="text-xs whitespace-nowrap">${cake.title}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderHeroAngleBars(cake) {
+        const wrap = document.getElementById('hero-angle-bars');
+        const switchWrap = document.getElementById('hero-angle-switch-wrap');
+        if (cake.imgs.length <= 1) {
+          wrap.innerHTML = '';
+          switchWrap.innerHTML = '';
+          return;
+        }
+        wrap.innerHTML = cake.imgs.map((_, i) => `
+          <button type="button" data-hero-angle="${i}"
+            class="flex-1 h-1 rounded-full transition-colors ${i === state.heroPhotoIdx ? 'bg-alabaster shadow-sm' : 'bg-alabaster/40 hover:bg-alabaster/70'}"
+            aria-label="Фото ${i + 1} из ${cake.imgs.length}"></button>
+        `).join('');
+        switchWrap.innerHTML = `<span class="text-[10px] text-taupe tabular-nums">· Фото ${state.heroPhotoIdx + 1}/${cake.imgs.length}</span>`;
+      }
+
+      function setHeroCake(idx, animate = true) {
+        state.heroIdx = (idx + HERO_IDS.length) % HERO_IDS.length;
+        state.heroPhotoIdx = 0;
+        const cake = getCake(HERO_IDS[state.heroIdx]);
+
+        document.getElementById('hero-counter').textContent = `0${state.heroIdx + 1} / 0${HERO_IDS.length}`;
+        document.getElementById('hero-card-title').textContent = cake.title;
+        document.getElementById('hero-card-price').textContent = cake.fixedPrice
+          ? formatRub(cake.fixedPrice)
+          : `от ${formatRub(getCakeMinPrice(cake))}`;
+
+        renderHeroStrip();
+        renderHeroAngleBars(cake);
+
+        const swap = () => {
+          heroImg.style.display = '';
+          heroImg.dataset.failed = '';
+          const oldFb = heroImg.parentElement.querySelector('.kd-fallback');
+          if (oldFb) oldFb.remove();
+          heroImg.src = cake.imgs[state.heroPhotoIdx];
+          heroImg.alt = cake.title;
+        };
+
+        if (!animate) {
+          swap();
+          return;
+        }
+        heroImg.classList.add('is-switching');
+        setTimeout(() => {
+          swap();
+          requestAnimationFrame(() => heroImg.classList.remove('is-switching'));
+        }, 150);
+      }
+
+      function setHeroAngle(angleIdx) {
+        const cake = getCake(HERO_IDS[state.heroIdx]);
+        state.heroPhotoIdx = (angleIdx + cake.imgs.length) % cake.imgs.length;
+        renderHeroAngleBars(cake);
+        heroImg.style.display = '';
+        heroImg.dataset.failed = '';
+        heroImg.src = cake.imgs[state.heroPhotoIdx];
+      }
+
+      document.getElementById('hero-prev').addEventListener('click', () => setHeroCake(state.heroIdx - 1, true));
+      document.getElementById('hero-next').addEventListener('click', () => setHeroCake(state.heroIdx + 1, true));
+      document.getElementById('hero-open-btn').addEventListener('click', () => openProductDrawer(HERO_IDS[state.heroIdx]));
+      document.getElementById('hero-selector-strip').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-hero-idx]');
+        if (btn) setHeroCake(Number(btn.dataset.heroIdx), true);
+      });
+      document.getElementById('hero-angle-bars').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-hero-angle]');
+        if (btn) setHeroAngle(Number(btn.dataset.heroAngle));
+      });
+
+      let heroSwipeX = 0, heroSwipeY = 0;
+      const heroSwipeZone = document.getElementById('hero-swipe-zone');
+      heroSwipeZone.addEventListener('touchstart', (e) => {
+        heroSwipeX = e.touches[0].clientX;
+        heroSwipeY = e.touches[0].clientY;
+      }, { passive: true });
+      heroSwipeZone.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - heroSwipeX;
+        const dy = e.changedTouches[0].clientY - heroSwipeY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          setHeroCake(state.heroIdx + (dx < 0 ? 1 : -1), true);
+        }
+      }, { passive: true });
+
+      // =========================================================================
+      // 5. SECTION: АКЦИИ И НОВИНКИ
+      // =========================================================================
+      function renderFeatured() {
+        const html = FEATURED_IDS.map((id) => {
+          const cake = getCake(id);
+          const isBento = cake.id === 'bento';
+          const badgeTone = cake.badge === 'Новинка' ? 'text-sage' : 'text-berry';
+
+          return `
+            <article class="group rounded-3xl bg-stonebg border border-espresso/10 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="card-img-wrap relative aspect-[4/3] cursor-pointer" data-open-pd="${cake.id}">
+                  <img src="${cake.imgs[0]}" alt="${cake.title}" referrerpolicy="no-referrer" onerror="window.__kdFallback(this, false)" class="card-img w-full h-full object-cover" />
+                  ${cake.badge ? `<span class="absolute top-3.5 left-3.5 eyebrow text-[10px] px-3 py-1 rounded-full bg-alabaster/92 ${badgeTone} backdrop-blur-sm">${cake.badge}</span>` : ''}
+                </div>
+                <div class="p-5 space-y-2.5">
+                  <h3 class="font-serif text-2xl sm:text-3xl font-medium text-espresso leading-tight">${cake.title}</h3>
+                  ${cake.descr ? `<p class="text-xs text-taupe leading-relaxed">${cake.descr}</p>` : ''}
+                  ${isBento ? `
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                      ${cake.fillings.map((f) => `
+                        <button type="button" data-feat-bento="${f}"
+                          class="px-2.5 py-1 rounded-full text-[11px] border transition-colors ${
+                            state.featuredBentoFilling === f
+                              ? 'border-espresso bg-espresso text-alabaster font-medium'
+                              : 'border-espresso/15 bg-alabaster text-espresso hover:border-espresso/40'
+                          }">${f}</button>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="px-5 pb-5 pt-3 border-t border-espresso/10 flex items-center justify-between gap-3">
+                <span class="text-lg sm:text-xl font-semibold text-espresso tabular-nums">
+                  ${isBento ? formatRub(cake.fixedPrice) : `от ${formatRub(getCakeMinPrice(cake))}`}
+                </span>
+                ${isBento
+                  ? `<button type="button" id="feat-bento-add" class="btn-primary h-10 px-4 rounded-full text-[11px] tracking-[0.08em] uppercase font-semibold">+ В корзину</button>`
+                  : `<button type="button" data-open-pd="${cake.id}" class="btn-secondary h-10 px-4 rounded-full text-[11px] tracking-[0.08em] uppercase font-semibold">Настроить</button>`
+                }
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.getElementById('featured-grid').innerHTML = html;
+      }
+
+      document.getElementById('featured-grid').addEventListener('click', (e) => {
+        const fBtn = e.target.closest('[data-feat-bento]');
+        if (fBtn) {
+          state.featuredBentoFilling = fBtn.dataset.featBento;
+          renderFeatured();
+          return;
+        }
+        if (e.target.closest('#feat-bento-add')) {
+          const bento = getCake('bento');
+          addToCart({
+            uid: `bento-${state.featuredBentoFilling}`,
+            name: bento.title,
+            meta: `Начинка: ${state.featuredBentoFilling}`,
+            price: bento.fixedPrice,
+            photo: bento.imgs[0]
+          });
+          return;
+        }
+        const pdBtn = e.target.closest('[data-open-pd]');
+        if (pdBtn) openProductDrawer(pdBtn.dataset.openPd);
+      });
+
+      // =========================================================================
+      // 6. SECTION: ТОРТЫ НА ЗАКАЗ (ALL 18 REAL CAKES)
+      // =========================================================================
+      function renderCakeFilters() {
+        document.getElementById('cakes-filter-pills').innerHTML = CAKE_CATEGORIES.map((cat) => {
+          const active = cat.id === state.cakeFilter;
+          return `
+            <button type="button" data-cake-filter="${cat.id}"
+              class="shrink-0 h-10 px-4 rounded-full text-xs tracking-[0.05em] uppercase transition-colors ${
+                active
+                  ? 'bg-espresso text-alabaster font-semibold'
+                  : 'border border-espresso/15 bg-alabaster text-taupe hover:text-espresso hover:border-espresso/40 font-medium'
+              }">${cat.label}</button>
+          `;
+        }).join('');
+      }
+
+      function renderCardPhotoControls(id, imgs, activeIdx) {
+        if (imgs.length <= 1) return '';
+        return `
+          <button type="button" data-card-prev="${id}" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full glass-light border border-espresso/15 text-espresso flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity text-xs" aria-label="Предыдущее фото">←</button>
+          <button type="button" data-card-next="${id}" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full glass-light border border-espresso/15 text-espresso flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity text-xs" aria-label="Следующее фото">→</button>
+          <div class="absolute bottom-2.5 inset-x-3 z-10 flex items-center gap-1">
+            ${imgs.map((_, i) => `
+              <span class="flex-1 h-0.5 rounded-full transition-colors ${i === activeIdx ? 'bg-alabaster' : 'bg-alabaster/40'}"></span>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderCakesGrid() {
+        const q = state.cakeSearch.trim().toLowerCase();
+        const filtered = CAKES.filter((c) => {
+          const matchCat = state.cakeFilter === 'all' || c.categories.includes(state.cakeFilter);
+          const matchQ = !q || c.title.toLowerCase().includes(q) || (c.descr && c.descr.toLowerCase().includes(q));
+          return matchCat && matchQ;
+        });
+
+        const grid = document.getElementById('cakes-grid');
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-taupe">По вашему запросу ничего не найдено.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((cake) => {
+          const pIdx = state.cardPhotoIdx[cake.id] || 0;
+          const badgeTone = cake.badge === 'Новинка' ? 'text-sage' : 'text-berry';
+          const defEd = cake.editions ? cake.editions[cake.defaultEditionIdx || 0] : null;
+          const displayPrice = cake.fixedPrice ? formatRub(cake.fixedPrice) : `от ${formatRub(getCakeMinPrice(cake))}`;
+
+          return `
+            <article class="group rounded-3xl bg-alabaster border border-espresso/10 overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="card-img-wrap relative aspect-[4/3]">
+                  <img
+                    src="${cake.imgs[pIdx]}"
+                    alt="${cake.title}"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="window.__kdFallback(this, false)"
+                    data-open-pd="${cake.id}"
+                    class="card-img w-full h-full object-cover cursor-pointer"
+                  />
+                  ${cake.badge ? `<span class="absolute top-3.5 left-3.5 z-10 eyebrow text-[10px] px-3 py-1 rounded-full bg-alabaster/92 ${badgeTone} backdrop-blur-sm pointer-events-none">${cake.badge}</span>` : ''}
+                  ${renderCardPhotoControls(cake.id, cake.imgs, pIdx)}
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-2.5">
+                  <h3 class="font-serif text-2xl font-medium text-espresso leading-tight">${cake.title}</h3>
+                  ${cake.descr ? `<p class="text-xs text-taupe leading-relaxed">${cake.descr}</p>` : ''}
+                </div>
+              </div>
+
+              <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-espresso/10 space-y-3.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="text-xl font-semibold text-espresso tabular-nums">${displayPrice}</span>
+                  <span class="text-xs text-taupe tabular-nums">${getCakeWeightRange(cake)}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-open-pd="${cake.id}" class="btn-secondary h-10 rounded-full text-[11px] tracking-[0.08em] uppercase font-semibold">
+                    Настроить
+                  </button>
+                  <button type="button" data-quick-cake="${cake.id}" class="btn-primary h-10 rounded-full text-[11px] tracking-[0.08em] uppercase font-semibold">
+                    + В корзину
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('cakes-filter-pills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cake-filter]');
+        if (!btn) return;
+        state.cakeFilter = btn.dataset.cakeFilter;
+        renderCakeFilters();
+        renderCakesGrid();
+      });
+
+      document.getElementById('cakes-search').addEventListener('input', (e) => {
+        state.cakeSearch = e.target.value;
+        renderCakesGrid();
+      });
+
+      document.getElementById('cakes-grid').addEventListener('click', (e) => {
+        const prev = e.target.closest('[data-card-prev]');
+        if (prev) {
+          const cake = getCake(prev.dataset.cardPrev);
+          const cur = state.cardPhotoIdx[cake.id] || 0;
+          state.cardPhotoIdx[cake.id] = (cur - 1 + cake.imgs.length) % cake.imgs.length;
+          renderCakesGrid();
+          return;
+        }
+        const next = e.target.closest('[data-card-next]');
+        if (next) {
+          const cake = getCake(next.dataset.cardNext);
+          const cur = state.cardPhotoIdx[cake.id] || 0;
+          state.cardPhotoIdx[cake.id] = (cur + 1) % cake.imgs.length;
+          renderCakesGrid();
+          return;
+        }
+        const pdBtn = e.target.closest('[data-open-pd]');
+        if (pdBtn) {
+          openProductDrawer(pdBtn.dataset.openPd);
+          return;
+        }
+        const qBtn = e.target.closest('[data-quick-cake]');
+        if (qBtn) {
+          const cake = getCake(qBtn.dataset.quickCake);
+          if (cake.fixedPrice) {
+            addToCart({
+              uid: `quick-${cake.id}`,
+              name: cake.title,
+              meta: `Начинка: ${cake.fillings[0]}`,
+              price: cake.fixedPrice,
+              photo: cake.imgs[0]
+            });
+          } else {
+            const ed = cake.editions[cake.defaultEditionIdx || 0];
+            const metaParts = [ed.weight];
+            if (cake.fillings) metaParts.push(cake.fillings[0]);
+            addToCart({
+              uid: `quick-${cake.id}-${ed.weight}`,
+              name: cake.title,
+              meta: metaParts.join(' · '),
+              price: ed.price,
+              photo: cake.imgs[0]
+            });
+          }
+        }
+      });
+
+      // =========================================================================
+      // 7. DARK EDITORIAL SECTION: КОНСТРУКТОР ТОРТА
+      // =========================================================================
+      function getCtorCake() {
+        return CAKES[state.ctor.cakeIdx] || CAKES[0];
+      }
+
+      function getCtorTotal() {
+        const cake = getCtorCake();
+        const base = cake.fixedPrice
+          ? cake.fixedPrice
+          : (cake.editions[state.ctor.editionIdx] || cake.editions[0]).price;
+        return base + (state.ctor.hasInscription ? INSCRIPTION_PRICE : 0);
+      }
+
+      function renderConstructor() {
+        const cake = getCtorCake();
+        if (state.ctor.photoIdx >= cake.imgs.length) state.ctor.photoIdx = 0;
+        if (cake.editions && state.ctor.editionIdx >= cake.editions.length) {
+          state.ctor.editionIdx = cake.defaultEditionIdx || 0;
+        }
+        if (cake.fillings && !cake.fillings.includes(state.ctor.filling)) {
+          state.ctor.filling = cake.fillings[0];
+        }
+
+        // Photo
+        const imgEl = document.getElementById('ctor-photo');
+        imgEl.style.display = '';
+        imgEl.dataset.failed = '';
+        const oldFb = imgEl.parentElement.querySelector('.kd-fallback');
+        if (oldFb) oldFb.remove();
+        imgEl.src = cake.imgs[state.ctor.photoIdx];
+        imgEl.alt = cake.title;
+
+        // Thumbs
+        const thumbs = document.getElementById('ctor-thumbs');
+        if (cake.imgs.length > 1) {
+          thumbs.classList.remove('hidden');
+          thumbs.innerHTML = cake.imgs.map((url, i) => `
+            <button type="button" data-ctor-photo="${i}"
+              class="shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${
+                i === state.ctor.photoIdx ? 'border-champagne opacity-100' : 'border-transparent opacity-55 hover:opacity-90'
+              }">
+              <img src="${url}" alt="${cake.title}" referrerpolicy="no-referrer" onerror="window.__kdFallback(this, true)" class="w-full h-full object-cover" />
+            </button>
+          `).join('');
+        } else {
+          thumbs.classList.add('hidden');
+          thumbs.innerHTML = '';
+        }
+
+        document.getElementById('ctor-stage-title').textContent = cake.title;
+        const descEl = document.getElementById('ctor-stage-desc');
+        descEl.textContent = cake.descr || '';
+        descEl.classList.toggle('hidden', !cake.descr);
+
+        // Live Inscription Plaque
+        const plaqueWrap = document.getElementById('ctor-plaque-wrap');
+        plaqueWrap.classList.toggle('hidden', !state.ctor.hasInscription);
+        if (state.ctor.hasInscription) {
+          document.getElementById('ctor-plaque-text').textContent = state.ctor.inscription.trim() || 'Ваша надпись';
+        }
+
+        // 01 / All 18 cakes
+        document.getElementById('ctor-cakes-list').innerHTML = CAKES.map((item, idx) => {
+          const active = idx === state.ctor.cakeIdx;
+          return `
+            <button type="button" data-ctor-cake="${idx}"
+              class="p-3 rounded-2xl border text-left transition-colors ${
+                active ? 'border-champagne bg-ivory/[0.09]' : 'border-ivory/15 hover:border-ivory/40'
+              }">
+              <span class="block text-xs font-medium text-ivory leading-snug">${item.title}</span>
+              <span class="block text-[11px] text-champagne mt-1 tabular-nums">${item.fixedPrice ? formatRub(item.fixedPrice) : 'от ' + formatRub(getCakeMinPrice(item))}</span>
+            </button>
+          `;
+        }).join('');
+
+        // 02 / Weight
+        const wBlock = document.getElementById('ctor-weight-block');
+        if (cake.fixedPrice) {
+          wBlock.classList.add('hidden');
+        } else {
+          wBlock.classList.remove('hidden');
+          document.getElementById('ctor-weights').innerHTML = cake.editions.map((ed, idx) => {
+            const active = idx === state.ctor.editionIdx;
+            return `
+              <button type="button" data-ctor-ed="${idx}"
+                class="p-3 rounded-2xl border text-left transition-colors ${
+                  active ? 'border-champagne bg-ivory/[0.09]' : 'border-ivory/15 hover:border-ivory/40'
+                }">
+                <span class="block text-sm font-semibold text-ivory tabular-nums">${ed.weight}</span>
+                <span class="block text-[11px] text-champagne tabular-nums mt-0.5">${formatRub(ed.price)}</span>
+              </button>
+            `;
+          }).join('');
+        }
+
+        // Fillings (Bento & Medovik)
+        const fBlock = document.getElementById('ctor-filling-block');
+        if (cake.fillings && cake.fillings.length) {
+          fBlock.classList.remove('hidden');
+          document.getElementById('ctor-filling-label').textContent = cake.fixedPrice ? '02 / Начинка' : 'Начинка';
+          document.getElementById('ctor-fillings').innerHTML = cake.fillings.map((f) => {
+            const active = f === state.ctor.filling;
+            return `
+              <button type="button" data-ctor-filling="${f}"
+                class="px-4 py-3 rounded-xl border text-left text-xs transition-colors ${
+                  active ? 'border-champagne bg-ivory/[0.09] text-ivory font-medium' : 'border-ivory/15 text-ivory/75 hover:border-ivory/40'
+                }">${f}</button>
+            `;
+          }).join('');
+        } else {
+          fBlock.classList.add('hidden');
+        }
+
+        // 03 / Decor
+        document.getElementById('ctor-decors').innerHTML = DECORS.map((d) => {
+          const active = d === state.ctor.decor;
+          return `
+            <button type="button" data-ctor-decor="${d}"
+              class="h-10 px-3 rounded-xl border text-xs transition-colors ${
+                active ? 'border-champagne bg-champagne text-espressoDeep font-semibold' : 'border-ivory/15 text-ivory/80 hover:border-ivory/40'
+              }">${d}</button>
+          `;
+        }).join('');
+
+        // 04 / Inscription
+        document.getElementById('ctor-insc-toggle').checked = state.ctor.hasInscription;
+        document.getElementById('ctor-insc-wrap').classList.toggle('hidden', !state.ctor.hasInscription);
+        document.getElementById('ctor-insc-input').value = state.ctor.inscription;
+
+        // Total & summary
+        document.getElementById('ctor-total').textContent = formatRub(getCtorTotal());
+        const parts = [cake.title];
+        if (!cake.fixedPrice) parts.push((cake.editions[state.ctor.editionIdx] || cake.editions[0]).weight);
+        if (cake.fillings) parts.push(state.ctor.filling);
+        if (state.ctor.decor !== 'Стандартное') parts.push(`Оформление: ${state.ctor.decor}`);
+        if (state.ctor.hasInscription) parts.push('Надпись (+600 ₽)');
+        document.getElementById('ctor-summary').textContent = parts.join(' · ');
+      }
+
+      document.getElementById('ctor-thumbs').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ctor-photo]');
+        if (btn) { state.ctor.photoIdx = Number(btn.dataset.ctorPhoto); renderConstructor(); }
+      });
+      document.getElementById('ctor-prev').addEventListener('click', () => {
+        state.ctor.cakeIdx = (state.ctor.cakeIdx - 1 + CAKES.length) % CAKES.length;
+        state.ctor.photoIdx = 0;
+        state.ctor.editionIdx = getCtorCake().defaultEditionIdx || 0;
+        renderConstructor();
+      });
+      document.getElementById('ctor-next').addEventListener('click', () => {
+        state.ctor.cakeIdx = (state.ctor.cakeIdx + 1) % CAKES.length;
+        state.ctor.photoIdx = 0;
+        state.ctor.editionIdx = getCtorCake().defaultEditionIdx || 0;
+        renderConstructor();
+      });
+      document.getElementById('ctor-cakes-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ctor-cake]');
+        if (!btn) return;
+        state.ctor.cakeIdx = Number(btn.dataset.ctorCake);
+        state.ctor.photoIdx = 0;
+        state.ctor.editionIdx = getCtorCake().defaultEditionIdx || 0;
+        renderConstructor();
+      });
+      document.getElementById('ctor-weights').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ctor-ed]');
+        if (btn) { state.ctor.editionIdx = Number(btn.dataset.ctorEd); renderConstructor(); }
+      });
+      document.getElementById('ctor-fillings').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ctor-filling]');
+        if (btn) { state.ctor.filling = btn.dataset.ctorFilling; renderConstructor(); }
+      });
+      document.getElementById('ctor-decors').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ctor-decor]');
+        if (btn) { state.ctor.decor = btn.dataset.ctorDecor; renderConstructor(); }
+      });
+      document.getElementById('ctor-insc-toggle').addEventListener('change', (e) => {
+        state.ctor.hasInscription = e.target.checked;
+        renderConstructor();
+      });
+      document.getElementById('ctor-insc-input').addEventListener('input', (e) => {
+        state.ctor.inscription = e.target.value;
+        document.getElementById('ctor-plaque-text').textContent = e.target.value.trim() || 'Ваша надпись';
+      });
+      document.getElementById('ctor-add-btn').addEventListener('click', () => {
+        const cake = getCtorCake();
+        const parts = [];
+        if (!cake.fixedPrice) parts.push((cake.editions[state.ctor.editionIdx] || cake.editions[0]).weight);
+        if (cake.fillings) parts.push(state.ctor.filling);
+        if (state.ctor.decor !== 'Стандартное') parts.push(`Оформление: ${state.ctor.decor}`);
+        if (state.ctor.hasInscription) {
+          parts.push(`Надпись: «${state.ctor.inscription.trim() || 'По согласованию'}» (+600 ₽)`);
+        }
+        addToCart({
+          uid: `ctor-${cake.id}-${Date.now()}`,
+          name: cake.title,
+          meta: parts.join(' · ') || 'Стандартное оформление',
+          price: getCtorTotal(),
+          photo: cake.imgs[0]
+        });
+      });
+
+      // =========================================================================
+      // 8. SECTION: ДЕСЕРТЫ И ТАРТЫ (ALL 11 REAL ITEMS)
+      // =========================================================================
+      function renderStepperHTML(uid, qty) {
+        return `
+          <div class="inline-flex items-center rounded-full border border-espresso bg-alabaster h-10 px-1">
+            <button type="button" data-cart-dec="${uid}" class="w-8 h-8 rounded-full hover:bg-espresso hover:text-alabaster flex items-center justify-center text-base transition-colors" aria-label="Уменьшить">−</button>
+            <span class="min-w-[24px] text-center text-xs font-semibold tabular-nums">${qty}</span>
+            <button type="button" data-cart-inc="${uid}" class="w-8 h-8 rounded-full hover:bg-espresso hover:text-alabaster flex items-center justify-center text-base transition-colors" aria-label="Увеличить">+</button>
+          </div>
+        `;
+      }
+
+      function renderDesserts() {
+        document.getElementById('desserts-grid').innerHTML = DESSERTS.map((item) => {
+          const activeVar = item.variants ? state.dessertVariant[item.id] : null;
+          const uid = activeVar ? `${item.id}-${activeVar}` : item.id;
+          const inCart = state.cart.find((c) => c.uid === uid);
+          const pIdx = state.cardPhotoIdx[item.id] || 0;
+          const spanClass = item.spotlight ? 'sm:col-span-2 lg:col-span-2' : '';
+
+          return `
+            <article class="group rounded-3xl bg-stonebg border border-espresso/10 overflow-hidden flex flex-col justify-between ${spanClass} ${item.seasonal ? 'opacity-75' : ''}">
+              <div>
+                <div class="card-img-wrap relative ${item.spotlight ? 'aspect-[4/3] sm:aspect-[16/9]' : 'aspect-[4/3]'}">
+                  <img
+                    src="${item.imgs[pIdx]}"
+                    alt="${item.title}"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="window.__kdFallback(this, false)"
+                    class="card-img w-full h-full object-cover"
+                  />
+                  ${item.badge ? `<span class="absolute top-3.5 left-3.5 z-10 eyebrow text-[10px] px-3 py-1 rounded-full bg-alabaster/92 text-berry backdrop-blur-sm">${item.badge}</span>` : ''}
+                  ${renderCardPhotoControls(item.id, item.imgs, pIdx)}
+                </div>
+
+                <div class="p-5 space-y-2">
+                  <h3 class="font-serif ${item.spotlight ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'} font-medium text-espresso leading-tight">${item.title}</h3>
+                  <span class="block text-xs text-taupe">${item.unit}</span>
+                  ${item.variants ? `
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                      ${item.variants.map((v) => `
+                        <button type="button" data-des-var="${item.id}" data-var-val="${v}"
+                          class="px-2.5 py-1 rounded-full text-[11px] border transition-colors ${
+                            activeVar === v
+                              ? 'border-espresso bg-espresso text-alabaster font-medium'
+                              : 'border-espresso/15 bg-alabaster text-taupe hover:border-espresso/40'
+                          }">${v}</button>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="px-5 pb-5 pt-3 border-t border-espresso/10 flex items-center justify-between gap-3">
+                <div>
+                  ${item.oldPrice ? `<span class="block text-xs text-taupe line-through tabular-nums">${formatRub(item.oldPrice)}</span>` : ''}
+                  <span class="text-lg font-semibold text-espresso tabular-nums">${formatRub(item.price)}</span>
+                </div>
+                ${item.seasonal
+                  ? `<span class="h-10 px-3.5 rounded-full border border-espresso/15 inline-flex items-center text-[11px] uppercase tracking-[0.06em] text-taupe cursor-not-allowed">Летний сезон</span>`
+                  : !inCart
+                    ? `<button type="button" data-des-add="${item.id}" class="btn-primary h-10 px-4 rounded-full text-[11px] tracking-[0.08em] uppercase font-semibold">+ В корзину</button>`
+                    : renderStepperHTML(uid, inCart.qty)
+                }
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('desserts-grid').addEventListener('click', (e) => {
+        const prev = e.target.closest('[data-card-prev]');
+        if (prev) {
+          const item = getDessert(prev.dataset.cardPrev);
+          const cur = state.cardPhotoIdx[item.id] || 0;
+          state.cardPhotoIdx[item.id] = (cur - 1 + item.imgs.length) % item.imgs.length;
+          renderDesserts();
+          return;
+        }
+        const next = e.target.closest('[data-card-next]');
+        if (next) {
+          const item = getDessert(next.dataset.cardNext);
+          const cur = state.cardPhotoIdx[item.id] || 0;
+          state.cardPhotoIdx[item.id] = (cur + 1) % item.imgs.length;
+          renderDesserts();
+          return;
+        }
+        const varBtn = e.target.closest('[data-des-var]');
+        if (varBtn) {
+          state.dessertVariant[varBtn.dataset.desVar] = varBtn.dataset.varVal;
+          renderDesserts();
+          return;
+        }
+        const addBtn = e.target.closest('[data-des-add]');
+        if (addBtn) {
+          const item = getDessert(addBtn.dataset.desAdd);
+          if (item.seasonal) return;
+          const activeVar = item.variants ? state.dessertVariant[item.id] : null;
+          const uid = activeVar ? `${item.id}-${activeVar}` : item.id;
+          addToCart({
+            uid,
+            name: item.title,
+            meta: activeVar ? `${activeVar} · ${item.unit}` : item.unit,
+            price: item.price,
+            photo: item.imgs[0]
+          });
+          return;
+        }
+        const inc = e.target.closest('[data-cart-inc]');
+        const dec = e.target.closest('[data-cart-dec]');
+        if (inc) changeCartQty(inc.dataset.cartInc, 1);
+        else if (dec) changeCartQty(dec.dataset.cartDec, -1);
+      });
+
+      // =========================================================================
+      // 9. SECTION: ГАЛЕРЕЯ РЕАЛЬНЫХ ФОТО + LIGHTBOX
+      // =========================================================================
+      const resolvedGallery = GALLERY_ENTRIES.map((entry) => {
+        if (entry.type === 'cake') {
+          const cake = getCake(entry.id);
+          return {
+            type: 'cake',
+            id: cake.id,
+            title: cake.title,
+            descr: cake.descr || '',
+            priceLabel: cake.fixedPrice ? formatRub(cake.fixedPrice) : `от ${formatRub(getCakeMinPrice(cake))}`,
+            img: cake.imgs[entry.imgIdx] || cake.imgs[0]
+          };
+        }
+        const des = getDessert(entry.id);
+        return {
+          type: 'dessert',
+          id: des.id,
+          title: des.title,
+          descr: '',
+          priceLabel: formatRub(des.price),
+          img: des.imgs[entry.imgIdx] || des.imgs[0]
+        };
+      });
+
+      const galTrack = document.getElementById('gallery-track');
+      galTrack.innerHTML = resolvedGallery.map((item, idx) => `
+        <button
+          type="button"
+          data-gal-idx="${idx}"
+          class="gallery-card shrink-0 w-[78vw] sm:w-[320px] lg:w-[350px] text-left group focus:outline-none space-y-3"
+        >
+          <div class="aspect-[4/4] rounded-3xl bg-alabaster overflow-hidden border border-espresso/10">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" referrerpolicy="no-referrer" onerror="window.__kdFallback(this, false)" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none" />
+          </div>
+          <div class="flex items-baseline justify-between gap-3 px-1">
+            <h3 class="font-serif text-xl sm:text-2xl font-medium text-espresso group-hover:text-berry transition-colors truncate">${item.title}</h3>
+            <span class="text-xs text-taupe tabular-nums shrink-0">${item.priceLabel}</span>
+          </div>
+        </button>
+      `).join('');
+
+      document.getElementById('gal-prev').addEventListener('click', () => galTrack.scrollBy({ left: -360, behavior: 'smooth' }));
+      document.getElementById('gal-next').addEventListener('click', () => galTrack.scrollBy({ left: 360, behavior: 'smooth' }));
+
+      let galDown = false, galStartX = 0, galScrollLeft = 0, galMoved = false;
+      galTrack.addEventListener('mousedown', (e) => {
+        galDown = true; galMoved = false;
+        galTrack.classList.add('is-dragging');
+        galStartX = e.pageX - galTrack.offsetLeft;
+        galScrollLeft = galTrack.scrollLeft;
+      });
+      window.addEventListener('mouseup', () => { galDown = false; galTrack.classList.remove('is-dragging'); });
+      galTrack.addEventListener('mousemove', (e) => {
+        if (!galDown) return;
+        const walk = (e.pageX - galTrack.offsetLeft - galStartX) * 1.2;
+        if (Math.abs(walk) > 6) galMoved = true;
+        galTrack.scrollLeft = galScrollLeft - walk;
+      });
+
+      const lightbox = document.getElementById('lightbox');
+      function renderLightbox() {
+        state.lightboxIdx = (state.lightboxIdx + resolvedGallery.length) % resolvedGallery.length;
+        const item = resolvedGallery[state.lightboxIdx];
+        const imgEl = document.getElementById('lb-img');
+        imgEl.style.display = '';
+        imgEl.dataset.failed = '';
+        const oldFb = imgEl.parentElement.querySelector('.kd-fallback');
+        if (oldFb) oldFb.remove();
+        imgEl.src = item.img;
+        imgEl.alt = item.title;
+
+        document.getElementById('lb-price').textContent = item.priceLabel;
+        document.getElementById('lb-title').textContent = item.title;
+        const descEl = document.getElementById('lb-desc');
+        descEl.textContent = item.descr;
+        descEl.classList.toggle('hidden', !item.descr);
+        document.getElementById('lb-counter').textContent = `${String(state.lightboxIdx + 1).padStart(2, '0')} / ${resolvedGallery.length}`;
+        document.getElementById('lb-open-product-btn').textContent = item.type === 'cake' ? 'Открыть этот торт' : 'Перейти к десертам';
+      }
+
+      function openLightbox(idx) {
+        state.lightboxIdx = idx;
+        renderLightbox();
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+
+      galTrack.addEventListener('click', (e) => {
+        if (galMoved) return;
+        const card = e.target.closest('[data-gal-idx]');
+        if (card) openLightbox(Number(card.dataset.galIdx));
+      });
+      document.getElementById('lb-prev').addEventListener('click', () => { state.lightboxIdx -= 1; renderLightbox(); });
+      document.getElementById('lb-next').addEventListener('click', () => { state.lightboxIdx += 1; renderLightbox(); });
+      document.getElementById('lb-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-backdrop').addEventListener('click', closeLightbox);
+
+      let lbTouchX = 0;
+      document.getElementById('lightbox-card').addEventListener('touchstart', (e) => { lbTouchX = e.touches[0].clientX; }, { passive: true });
+      document.getElementById('lightbox-card').addEventListener('touchend', (e) => {
+        const dx = lbTouchX - e.changedTouches[0].clientX;
+        if (Math.abs(dx) > 45) { state.lightboxIdx += dx > 0 ? 1 : -1; renderLightbox(); }
+      }, { passive: true });
+
+      document.getElementById('lb-open-product-btn').addEventListener('click', () => {
+        const item = resolvedGallery[state.lightboxIdx];
+        closeLightbox();
+        if (item.type === 'cake') openProductDrawer(item.id);
+        else document.getElementById('desserts').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // =========================================================================
+      // 10. SLIDE-OVER PRODUCT DETAIL & CONFIGURATOR DRAWER
+      // =========================================================================
+      const pdModal = document.getElementById('product-modal');
+      const pdBackdrop = document.getElementById('product-backdrop');
+      const pdPanel = document.getElementById('product-panel');
+
+      function getPdTotal() {
+        const cake = getCake(state.pd.cakeId);
+        const base = cake.fixedPrice
+          ? cake.fixedPrice
+          : (cake.editions[state.pd.editionIdx] || cake.editions[0]).price;
+        return base + (state.pd.hasInscription ? INSCRIPTION_PRICE : 0);
+      }
+
+      function renderProductDrawer() {
+        const cake = getCake(state.pd.cakeId);
+        document.getElementById('pd-title').textContent = cake.title;
+
+        const imgEl = document.getElementById('pd-photo');
+        imgEl.style.display = '';
+        imgEl.dataset.failed = '';
+        const oldFb = imgEl.parentElement.querySelector('.kd-fallback');
+        if (oldFb) oldFb.remove();
+        imgEl.src = cake.imgs[state.pd.photoIdx] || cake.imgs[0];
+        imgEl.alt = cake.title;
+
+        const thumbs = document.getElementById('pd-thumbs');
+        if (cake.imgs.length > 1) {
+          thumbs.classList.remove('hidden');
+          thumbs.innerHTML = cake.imgs.map((url, i) => `
+            <button type="button" data-pd-photo="${i}"
+              class="shrink-0 w-14 h-14 rounded-xl overflow-hidden border-2 transition-all ${
+                i === state.pd.photoIdx ? 'border-espresso opacity-100' : 'border-transparent opacity-60 hover:opacity-100'
+              }">
+              <img src="${url}" alt="${cake.title}" referrerpolicy="no-referrer" onerror="window.__kdFallback(this, false)" class="w-full h-full object-cover" />
+            </button>
+          `).join('');
+        } else {
+          thumbs.classList.add('hidden');
+          thumbs.innerHTML = '';
+        }
+
+        const descEl = document.getElementById('pd-desc');
+        descEl.textContent = cake.descr || '';
+        descEl.classList.toggle('hidden', !cake.descr);
+
+        const wBlock = document.getElementById('pd-weight-block');
+        if (cake.fixedPrice) {
+          wBlock.classList.add('hidden');
+        } else {
+          wBlock.classList.remove('hidden');
+          document.getElementById('pd-weights').innerHTML = cake.editions.map((ed, idx) => {
+            const active = idx === state.pd.editionIdx;
+            return `
+              <button type="button" data-pd-ed="${idx}"
+                class="p-3 rounded-xl border text-left transition-colors ${
+                  active ? 'border-espresso bg-alabaster shadow-sm' : 'border-espresso/12 bg-alabaster/60 hover:border-espresso/30'
+                }">
+                <span class="block text-sm font-semibold text-espresso tabular-nums">${ed.weight}</span>
+                <span class="block text-[11px] text-taupe tabular-nums mt-0.5">${formatRub(ed.price)}</span>
+              </button>
+            `;
+          }).join('');
+        }
+
+        const fBlock = document.getElementById('pd-filling-block');
+        if (cake.fillings && cake.fillings.length) {
+          fBlock.classList.remove('hidden');
+          document.getElementById('pd-fillings').innerHTML = cake.fillings.map((f) => {
+            const active = f === state.pd.filling;
+            return `
+              <button type="button" data-pd-filling="${f}"
+                class="px-4 py-3 rounded-xl border text-left text-xs sm:text-sm transition-colors ${
+                  active ? 'border-espresso bg-alabaster font-medium shadow-sm' : 'border-espresso/12 bg-alabaster/60 text-taupe hover:border-espresso/30'
+                }">${f}</button>
+            `;
+          }).join('');
+        } else {
+          fBlock.classList.add('hidden');
+        }
+
+        document.getElementById('pd-decors').innerHTML = DECORS.map((d) => {
+          const active = d === state.pd.decor;
+          return `
+            <button type="button" data-pd-decor="${d}"
+              class="h-11 px-3.5 rounded-xl border text-xs font-medium transition-colors ${
+                active ? 'border-espresso bg-alabaster text-espresso shadow-sm' : 'border-espresso/12 bg-alabaster/60 text-taupe hover:border-espresso/30'
+              }">${d}</button>
+          `;
+        }).join('');
+
+        document.getElementById('pd-insc-toggle').checked = state.pd.hasInscription;
+        document.getElementById('pd-insc-wrap').classList.toggle('hidden', !state.pd.hasInscription);
+        document.getElementById('pd-insc-input').value = state.pd.inscription;
+        document.getElementById('pd-insc-preview').textContent = state.pd.inscription.trim() || 'Ваша надпись';
+        document.getElementById('pd-add-btn').textContent = `Добавить в корзину — ${formatRub(getPdTotal())}`;
+      }
+
+      function openProductDrawer(cakeId) {
+        const cake = getCake(cakeId);
+        state.pd = {
+          cakeId: cake.id,
+          photoIdx: 0,
+          editionIdx: cake.defaultEditionIdx || 0,
+          filling: cake.fillings ? cake.fillings[0] : '',
+          decor: 'Стандартное',
+          hasInscription: false,
+          inscription: ''
+        };
+        renderProductDrawer();
+        pdModal.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          pdBackdrop.classList.remove('opacity-0');
+          pdPanel.classList.remove('translate-y-full', 'md:translate-x-full');
+        });
+      }
+
+      function closeProductDrawer() {
+        pdBackdrop.classList.add('opacity-0');
+        pdPanel.classList.add('translate-y-full', 'md:translate-x-full');
+        setTimeout(() => pdModal.classList.add('hidden'), 300);
+      }
+
+      document.getElementById('product-close').addEventListener('click', closeProductDrawer);
+      pdBackdrop.addEventListener('click', closeProductDrawer);
+      pdPanel.addEventListener('click', (e) => {
+        const ph = e.target.closest('[data-pd-photo]');
+        const ed = e.target.closest('[data-pd-ed]');
+        const fl = e.target.closest('[data-pd-filling]');
+        const dc = e.target.closest('[data-pd-decor]');
+        if (ph) { state.pd.photoIdx = Number(ph.dataset.pdPhoto); renderProductDrawer(); }
+        else if (ed) { state.pd.editionIdx = Number(ed.dataset.pdEd); renderProductDrawer(); }
+        else if (fl) { state.pd.filling = fl.dataset.pdFilling; renderProductDrawer(); }
+        else if (dc) { state.pd.decor = dc.dataset.pdDecor; renderProductDrawer(); }
+      });
+      document.getElementById('pd-insc-toggle').addEventListener('change', (e) => {
+        state.pd.hasInscription = e.target.checked;
+        renderProductDrawer();
+      });
+      document.getElementById('pd-insc-input').addEventListener('input', (e) => {
+        state.pd.inscription = e.target.value;
+        document.getElementById('pd-insc-preview').textContent = e.target.value.trim() || 'Ваша надпись';
+      });
+      document.getElementById('pd-add-btn').addEventListener('click', () => {
+        const cake = getCake(state.pd.cakeId);
+        const parts = [];
+        if (!cake.fixedPrice) parts.push((cake.editions[state.pd.editionIdx] || cake.editions[0]).weight);
+        if (cake.fillings) parts.push(state.pd.filling);
+        if (state.pd.decor !== 'Стандартное') parts.push(`Оформление: ${state.pd.decor}`);
+        if (state.pd.hasInscription) {
+          parts.push(`Надпись: «${state.pd.inscription.trim() || 'По согласованию'}» (+600 ₽)`);
+        }
+        addToCart({
+          uid: `pd-${cake.id}-${Date.now()}`,
+          name: cake.title,
+          meta: parts.join(' · ') || 'Стандартное оформление',
+          price: getPdTotal(),
+          photo: cake.imgs[0]
+        });
+        closeProductDrawer();
+      });
+
+      // =========================================================================
+      // 11. PERSISTENT CART & CHECKOUT
+      // =========================================================================
+      function addToCart(entry) {
+        state.checkout.submitted = false;
+        const existing = state.cart.find((c) => c.uid === entry.uid);
+        if (existing) existing.qty += 1;
+        else state.cart.push({ ...entry, qty: 1 });
+        saveCart();
+        updateCartUI();
+        showToast('Добавлено в корзину');
+      }
+
+      function changeCartQty(uid, delta) {
+        const idx = state.cart.findIndex((c) => c.uid === uid);
+        if (idx === -1) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+        saveCart();
+        updateCartUI();
+      }
+
+      function getCartTotals() {
+        const count = state.cart.reduce((s, i) => s + i.qty, 0);
+        const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const remainingForFree = Math.max(0, FREE_DELIVERY_THRESHOLD - total);
+        const progressPct = Math.min(100, Math.round((total / FREE_DELIVERY_THRESHOLD) * 100));
+        return { count, total, remainingForFree, progressPct };
+      }
+
+      function buildOrderSummaryText() {
+        const { total } = getCartTotals();
+        const ch = state.checkout;
+        const lines = [
+          'ЗАКАЗ — KING DESSERT (Казань)',
+          `Получение: ${ch.delivery === 'pickup' ? 'Самовывоз с Восстания, 129' : 'Доставка по Казани'}`,
+          ch.delivery === 'delivery' && ch.address ? `Адрес: ${ch.address}` : null,
+          `Дата и время: ${formatRuDate(ch.date)}, ${ch.timeSlot}`,
+          ch.name ? `Имя: ${ch.name}` : null,
+          ch.phone ? `Телефон: ${ch.phone}` : null,
+          ch.promoNote ? `Промокод: ${ch.promoNote}` : null,
+          ch.comment ? `Комментарий: ${ch.comment}` : null,
+          '---'
+        ].filter(Boolean);
+
+        state.cart.forEach((item) => {
+          lines.push(`${item.name} × ${item.qty} — ${formatRub(item.price * item.qty)}`);
+          if (item.meta) lines.push(`  ${item.meta}`);
+        });
+        lines.push(`ИТОГО: ${formatRub(total)}`);
+        return lines.join('\n');
+      }
+
+      function updateCartUI() {
+        const { count, total, remainingForFree, progressPct } = getCartTotals();
+        document.getElementById('header-cart-count').textContent = count;
+        document.getElementById('header-cart-total').textContent = count > 0 ? formatRub(total) : 'Корзина';
+        document.getElementById('cart-sub').textContent = count === 0 ? 'Корзина пуста' : `Позиций: ${count}`;
+
+        const mobileBar = document.getElementById('mobile-cart-bar');
+        document.getElementById('mobile-bar-count').textContent = count;
+        document.getElementById('mobile-bar-total').textContent = formatRub(total);
+        mobileBar.classList.toggle('translate-y-24', count === 0);
+        mobileBar.classList.toggle('opacity-0', count === 0);
+        mobileBar.classList.toggle('pointer-events-none', count === 0);
+
+        renderDesserts();
+
+        const body = document.getElementById('cart-body');
+
+        if (state.checkout.submitted) {
+          const waUrl = `https://wa.me/79534010713?text=${encodeURIComponent(state.checkout.lastOrderText)}`;
+          const tgUrl = `https://t.me/share/url?url=${encodeURIComponent('https://kingdessert.ru')}&text=${encodeURIComponent(state.checkout.lastOrderText)}`;
+          body.innerHTML = `
+            <div class="space-y-5 py-3">
+              <div class="rounded-2xl bg-sage/12 border border-sage/25 p-5 space-y-1.5">
+                <span class="eyebrow text-sage block">Заказ сформирован</span>
+                <h3 class="font-serif text-2xl font-medium text-espresso">Отправьте заказ</h3>
+              </div>
+
+              <pre class="p-4 rounded-2xl bg-alabaster border border-espresso/10 font-mono text-[11px] text-espresso/90 leading-relaxed whitespace-pre-wrap overflow-x-auto">${state.checkout.lastOrderText}</pre>
+
+              <div class="grid grid-cols-1 gap-2.5">
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                  class="btn-primary w-full h-12 rounded-full flex items-center justify-center text-xs tracking-[0.12em] uppercase font-semibold">
+                  Отправить в WhatsApp
+                </a>
+                <a href="${tgUrl}" target="_blank" rel="noopener noreferrer"
+                  class="btn-secondary w-full h-11 rounded-full flex items-center justify-center text-xs tracking-[0.12em] uppercase font-semibold">
+                  Отправить в Telegram
+                </a>
+                <button type="button" id="confirm-copy-btn" class="btn-secondary w-full h-11 rounded-full text-xs tracking-[0.12em] uppercase font-semibold">
+                  Скопировать текст заказа
+                </button>
+              </div>
+
+              <button type="button" id="confirm-back-btn" class="w-full text-xs text-taupe hover:text-espresso underline pt-1">
+                Вернуться к редактированию
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        if (count === 0) {
+          body.innerHTML = `
+            <div class="py-16 text-center space-y-5">
+              <p class="text-sm text-taupe leading-relaxed">
+                Корзина пуста. Бесплатная доставка по Казани на заказ от 7 000 ₽.
+              </p>
+              <button type="button" id="cart-empty-go" class="btn-primary h-12 px-7 rounded-full text-xs tracking-[0.12em] uppercase font-semibold">
+                Выбрать торт
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        const ch = state.checkout;
+
+        body.innerHTML = `
+          <!-- Free Delivery Bar -->
+          <div class="rounded-2xl bg-alabaster border border-espresso/10 p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="${remainingForFree === 0 ? 'text-sage font-semibold' : 'text-espresso'}">
+                ${remainingForFree === 0 ? 'Бесплатная доставка от 7 000 ₽ активирована' : `До бесплатной доставки осталось ${formatRub(remainingForFree)}`}
+              </span>
+              <span class="text-taupe tabular-nums">${progressPct}%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-sand overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300 ${remainingForFree === 0 ? 'bg-sage' : 'bg-berry'}" style="width: ${progressPct}%;"></div>
+            </div>
+          </div>
+
+          <!-- Cart Items -->
+          <div class="space-y-2.5">
+            ${state.cart.map((item) => `
+              <div class="p-3.5 rounded-2xl bg-alabaster border border-espresso/10 flex items-start gap-3">
+                <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-sand">
+                  <img src="${item.photo}" alt="${item.name}" referrerpolicy="no-referrer" onerror="window.__kdFallback(this, false)" class="w-full h-full object-cover" />
+                </div>
+                <div class="flex-1 min-w-0 space-y-0.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="text-sm font-medium text-espresso leading-snug">${item.name}</h4>
+                    <button type="button" data-cart-remove="${item.uid}" class="text-taupe hover:text-espresso text-base leading-none px-1" aria-label="Удалить">×</button>
+                  </div>
+                  <p class="text-[11px] text-taupe leading-relaxed">${item.meta}</p>
+                  <div class="pt-2 flex items-center justify-between gap-2">
+                    <span class="text-sm font-semibold text-espresso tabular-nums">${formatRub(item.price * item.qty)}</span>
+                    <div class="inline-flex items-center rounded-full border border-espresso/15 h-8 px-1">
+                      <button type="button" data-cart-dec="${item.uid}" class="w-6 h-6 rounded-full hover:bg-espresso hover:text-alabaster flex items-center justify-center text-xs">−</button>
+                      <span class="min-w-[20px] text-center text-xs font-medium tabular-nums">${item.qty}</span>
+                      <button type="button" data-cart-inc="${item.uid}" class="w-6 h-6 rounded-full hover:bg-espresso hover:text-alabaster flex items-center justify-center text-xs">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Delivery / Pickup -->
+          <div class="space-y-2.5">
+            <span class="eyebrow text-taupe block">Способ получения</span>
+            <div class="grid grid-cols-2 p-1 rounded-full bg-sand border border-espresso/10 text-xs font-medium">
+              <button type="button" data-del="pickup" class="h-10 rounded-full transition-colors ${ch.delivery === 'pickup' ? 'bg-alabaster text-espresso shadow-sm font-semibold' : 'text-taupe'}">Самовывоз</button>
+              <button type="button" data-del="delivery" class="h-10 rounded-full transition-colors ${ch.delivery === 'delivery' ? 'bg-alabaster text-espresso shadow-sm font-semibold' : 'text-taupe'}">Доставка</button>
+            </div>
+            ${ch.delivery === 'pickup'
+              ? `<p class="text-xs text-taupe px-1">Самовывоз с Восстания, 129</p>`
+              : `<input id="ch-address" type="text" value="${ch.address}" placeholder="Адрес доставки в Казани"
+                  class="w-full h-11 rounded-xl bg-alabaster border border-espresso/15 focus:border-espresso px-3.5 text-xs text-espresso placeholder:text-taupe/60 focus:outline-none" />`
+            }
+          </div>
+
+          <!-- Date & Time -->
+          <div class="space-y-2.5">
+            <span class="eyebrow text-taupe block">Дата и время готовности</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-quick-date="${tomorrowISO}" class="h-9 rounded-xl border text-xs transition-colors ${ch.date === tomorrowISO ? 'border-espresso bg-espresso text-alabaster font-medium' : 'border-espresso/15 bg-alabaster text-espresso'}">Завтра</button>
+              <button type="button" data-quick-date="${dayAfterISO}" class="h-9 rounded-xl border text-xs transition-colors ${ch.date === dayAfterISO ? 'border-espresso bg-espresso text-alabaster font-medium' : 'border-espresso/15 bg-alabaster text-espresso'}">Послезавтра</button>
+              <button type="button" data-quick-date="${inThreeDaysISO}" class="h-9 rounded-xl border text-xs transition-colors ${ch.date === inThreeDaysISO ? 'border-espresso bg-espresso text-alabaster font-medium' : 'border-espresso/15 bg-alabaster text-espresso'}">Через 3 дня</button>
+            </div>
+            <input id="ch-date" type="date" min="${tomorrowISO}" value="${ch.date}"
+              class="w-full h-11 rounded-xl bg-alabaster border border-espresso/15 focus:border-espresso px-3.5 text-xs text-espresso focus:outline-none" />
+            <div class="grid grid-cols-2 gap-1.5">
+              ${TIME_SLOTS.map((slot) => `
+                <button type="button" data-time-slot="${slot}"
+                  class="h-9 rounded-xl border text-xs tabular-nums transition-colors ${
+                    ch.timeSlot === slot ? 'border-espresso bg-alabaster font-semibold text-espresso shadow-sm' : 'border-espresso/12 bg-alabaster/60 text-taupe'
+                  }">${slot}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Optional Promo Field (No Fake Promo Code) -->
+          <div class="space-y-2">
+            <input id="ch-promo-note" type="text" value="${ch.promoNote}" placeholder="Промокод (если есть)"
+              class="w-full h-11 rounded-xl bg-alabaster border border-espresso/15 focus:border-espresso px-3.5 text-xs text-espresso placeholder:text-taupe/60 focus:outline-none" />
+          </div>
+
+          <!-- Customer Details -->
+          <div class="space-y-2.5">
+            <span class="eyebrow text-taupe block">Контакты</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="ch-name" type="text" value="${ch.name}" placeholder="Имя"
+                class="h-11 rounded-xl bg-alabaster border border-espresso/15 focus:border-espresso px-3.5 text-xs text-espresso placeholder:text-taupe/60 focus:outline-none" />
+              <input id="ch-phone" type="tel" value="${ch.phone}" placeholder="+7 (999) 000-00-00"
+                class="h-11 rounded-xl bg-alabaster border border-espresso/15 focus:border-espresso px-3.5 text-xs text-espresso placeholder:text-taupe/60 focus:outline-none" />
+            </div>
+            <input id="ch-comment" type="text" value="${ch.comment}" placeholder="Комментарий к заказу"
+              class="w-full h-11 rounded-xl bg-alabaster border border-espresso/15 focus:border-espresso px-3.5 text-xs text-espresso placeholder:text-taupe/60 focus:outline-none" />
+          </div>
+
+          <!-- Total -->
+          <div class="p-4 rounded-2xl bg-alabaster border border-espresso/10 flex justify-between items-baseline">
+            <span class="eyebrow text-espresso">Итого</span>
+            <span class="font-serif text-2xl font-semibold text-espresso tabular-nums">${formatRub(total)}</span>
+          </div>
+
+          <button type="button" id="ch-submit-btn" class="btn-primary w-full h-12 rounded-full text-xs tracking-[0.12em] uppercase font-semibold mb-4">
+            Оформить заказ · ${formatRub(total)}
+          </button>
+        `;
+      }
+
+      document.getElementById('cart-body').addEventListener('click', (e) => {
+        if (e.target.closest('#cart-empty-go')) {
+          closeCart();
+          document.getElementById('cakes').scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        const inc = e.target.closest('[data-cart-inc]');
+        const dec = e.target.closest('[data-cart-dec]');
+        const rem = e.target.closest('[data-cart-remove]');
+        const del = e.target.closest('[data-del]');
+        const qDate = e.target.closest('[data-quick-date]');
+        const tSlot = e.target.closest('[data-time-slot]');
+
+        if (inc) changeCartQty(inc.dataset.cartInc, 1);
+        else if (dec) changeCartQty(dec.dataset.cartDec, -1);
+        else if (rem) {
+          state.cart = state.cart.filter((c) => c.uid !== rem.dataset.cartRemove);
+          saveCart();
+          updateCartUI();
+        } else if (del) {
+          state.checkout.delivery = del.dataset.del;
+          updateCartUI();
+        } else if (qDate) {
+          state.checkout.date = qDate.dataset.quickDate;
+          updateCartUI();
+        } else if (tSlot) {
+          state.checkout.timeSlot = tSlot.dataset.timeSlot;
+          updateCartUI();
+        } else if (e.target.closest('#ch-submit-btn')) {
+          state.checkout.lastOrderText = buildOrderSummaryText();
+          state.checkout.submitted = true;
+          updateCartUI();
+        } else if (e.target.closest('#confirm-copy-btn')) {
+          copyToClipboard(state.checkout.lastOrderText, 'Текст заказа скопирован');
+        } else if (e.target.closest('#confirm-back-btn')) {
+          state.checkout.submitted = false;
+          updateCartUI();
+        }
+      });
+
+      document.getElementById('cart-body').addEventListener('input', (e) => {
+        if (e.target.id === 'ch-address') state.checkout.address = e.target.value;
+        else if (e.target.id === 'ch-name') state.checkout.name = e.target.value;
+        else if (e.target.id === 'ch-phone') state.checkout.phone = e.target.value;
+        else if (e.target.id === 'ch-promo-note') state.checkout.promoNote = e.target.value;
+        else if (e.target.id === 'ch-comment') state.checkout.comment = e.target.value;
+      });
+      document.getElementById('cart-body').addEventListener('change', (e) => {
+        if (e.target.id === 'ch-date') {
+          state.checkout.date = e.target.value < tomorrowISO ? tomorrowISO : e.target.value;
+          updateCartUI();
+        }
+      });
+
+      // =========================================================================
+      // 12. DRAWERS, KEYBOARD & REVEAL INIT
+      // =========================================================================
+      const cartModal = document.getElementById('cart-modal');
+      const cartBackdrop = document.getElementById('cart-backdrop');
+      const cartPanel = document.getElementById('cart-panel');
+
+      function openCart() {
+        cartModal.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          cartBackdrop.classList.remove('opacity-0');
+          cartPanel.classList.remove('translate-x-full');
+        });
+      }
+      function closeCart() {
+        cartBackdrop.classList.add('opacity-0');
+        cartPanel.classList.add('translate-x-full');
+        setTimeout(() => cartModal.classList.add('hidden'), 300);
+      }
+
+      document.getElementById('header-cart-btn').addEventListener('click', openCart);
+      document.getElementById('mobile-cart-bar-btn').addEventListener('click', openCart);
+      document.getElementById('cart-close').addEventListener('click', closeCart);
+      cartBackdrop.addEventListener('click', closeCart);
+
+      const mobModal = document.getElementById('mobile-menu-modal');
+      const mobBackdrop = document.getElementById('mobile-menu-backdrop');
+      const mobPanel = document.getElementById('mobile-menu-panel');
+
+      function openMobileMenu() {
+        mobModal.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          mobBackdrop.classList.remove('opacity-0');
+          mobPanel.classList.remove('translate-x-full');
+        });
+      }
+      function closeMobileMenu() {
+        mobBackdrop.classList.add('opacity-0');
+        mobPanel.classList.add('translate-x-full');
+        setTimeout(() => mobModal.classList.add('hidden'), 300);
+      }
+
+      document.getElementById('mobile-menu-open').addEventListener('click', openMobileMenu);
+      document.getElementById('mobile-menu-close').addEventListener('click', closeMobileMenu);
+      mobBackdrop.addEventListener('click', closeMobileMenu);
+      document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', closeMobileMenu));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeProductDrawer();
+          closeCart();
+          closeMobileMenu();
+          return;
+        }
+        if (!lightbox.classList.contains('hidden')) {
+          if (e.key === 'ArrowRight') { state.lightboxIdx += 1; renderLightbox(); }
+          else if (e.key === 'ArrowLeft') { state.lightboxIdx -= 1; renderLightbox(); }
+          return;
+        }
+        if (e.key === 'ArrowRight') setHeroCake(state.heroIdx + 1, true);
+        else if (e.key === 'ArrowLeft') setHeroCake(state.heroIdx - 1, true);
+      });
+
+      function initReveals() {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        document.documentElement.classList.add('js-reveal');
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05 });
+        els.forEach((el) => io.observe(el));
+        setTimeout(() => els.forEach((el) => el.classList.add('is-visible')), 900);
+      }
+
+      // Bootstrap
+      loadCart();
+      setHeroCake(0, false);
+      renderFeatured();
+      renderCakeFilters();
+      renderCakesGrid();
+      renderConstructor();
+      updateCartUI();
+      initReveals();
+    })();
+  </script>
+</body>
+</html>
